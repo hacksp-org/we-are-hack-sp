@@ -26,9 +26,7 @@ import type { EventInfo } from '../constants/events';
  *
  * Diferente do resto do site, que é institucional e claro, a página de evento
  * é escura de ponta a ponta: é peça de divulgação, aberta a partir de um link
- * no WhatsApp ou no Instagram, e precisa ter a cara do evento. O banner
- * borrado ao fundo faz esse papel sem configuração — cada evento ganha a luz
- * da própria arte.
+ * no WhatsApp ou no Instagram, e precisa ter a cara do evento.
  *
  * Tudo sai do `events.json`. As seções de conteúdo (programação, para quem é,
  * perguntas) só aparecem quando o arquivo as preenche, então a página nunca
@@ -76,8 +74,6 @@ export function EventPage({ slug: fixedSlug }: { slug?: string }) {
 
   return (
     <div className="relative isolate overflow-hidden bg-[#0d0d10] text-[#e7e7ec]">
-      {cover && <Ambient src={cover} />}
-
       <Hero event={event} cover={cover} canRegister={canRegister} />
 
       <div className="relative mx-auto flex max-w-shell flex-col gap-24 px-7 pb-28">
@@ -170,24 +166,6 @@ export function EventPage({ slug: fixedSlug }: { slug?: string }) {
   );
 }
 
-/**
- * A arte do evento, ampliada e borrada atrás de tudo. Fica no topo e some em
- * direção ao fundo, para o texto das seções de baixo não brigar com ela.
- */
-function Ambient({ src }: { src: string }) {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1100px] overflow-hidden">
-      <img
-        src={src}
-        alt=""
-        className="absolute left-1/2 top-[-60px] h-[620px] w-[130%] max-w-none -translate-x-1/2 object-cover opacity-75 blur-[70px] saturate-200"
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_0%,#0d0d10_70%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-[400px] bg-gradient-to-b from-transparent to-[#0d0d10]" />
-    </div>
-  );
-}
-
 function Hero({ event, cover, canRegister }: { event: EventInfo; cover?: string; canRegister: boolean }) {
   const { t, language } = useLanguage();
   const copy = event.translations[language] ?? event.translations.pt;
@@ -213,7 +191,7 @@ function Hero({ event, cover, canRegister }: { event: EventInfo; cover?: string;
       )}
 
       <div className="mt-12 flex flex-col items-start gap-6">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white">
           <span className={`h-2 w-2 rounded-full ${upcoming ? 'animate-pulse bg-[#ff3b3b]' : 'bg-[#8f8f96]'}`} />
           {upcoming ? t('home.nextEventEyebrow') : t('event.pastEyebrow')}
         </span>
@@ -233,7 +211,7 @@ function Hero({ event, cover, canRegister }: { event: EventInfo; cover?: string;
 
         <div className="mt-2 flex flex-wrap gap-3">
           {canRegister && (
-            <a href={event.registrationUrl} className="btn btn-primary rounded-full px-8 py-4 text-[17px] shadow-[0_10px_40px_-8px_rgba(255,0,0,0.6)]">
+            <a href={event.registrationUrl} className="btn btn-primary rounded-full px-8 py-4 text-[17px]">
               {t('event.registerCta')} <ArrowUpRight size={18} />
             </a>
           )}
@@ -267,7 +245,7 @@ function Facts({ event }: { event: EventInfo }) {
       {facts.map(({ icon: Icon, label, value, note }) => (
         <div
           key={label}
-          className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-6 backdrop-blur-sm"
+          className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-6"
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ff3b3b]/15 text-[#ff5c5c]">
             <Icon size={22} />
@@ -290,17 +268,12 @@ function HowTo() {
   return (
     <Section eyebrow={t('event.howEyebrow')} title={t('event.howTitle')}>
       <ol className="relative m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
-        {/* A linha que liga os passos; só faz sentido com eles lado a lado. */}
-        <span
-          aria-hidden="true"
-          className="absolute left-[16%] right-[16%] top-[52px] hidden h-px bg-gradient-to-r from-[#ff3b3b]/0 via-[#ff3b3b]/50 to-[#ff3b3b]/0 md:block"
-        />
         {steps.map((step) => (
           <li
             key={step}
             className="relative rounded-3xl border border-white/[0.08] bg-[#141418] p-7"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#ff3b3b] to-[#b30000] font-display text-[20px] font-extrabold text-white shadow-[0_8px_30px_-6px_rgba(255,0,0,0.6)]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ff3b3b] font-display text-[20px] font-extrabold text-white">
               {step}
             </span>
             <p className="m-0 mt-6 font-display text-[19px] font-bold text-white">{t(`event.how${step}Title`)}</p>
@@ -360,7 +333,6 @@ function Location({ event }: { event: EventInfo }) {
           aria-hidden="true"
           className="relative hidden min-h-[260px] items-center justify-center bg-[#141418] [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:32px_32px] lg:flex"
         >
-          <span className="absolute h-40 w-40 rounded-full bg-[#ff3b3b]/20 blur-3xl" />
           <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#ff3b3b] text-white shadow-[0_0_0_10px_rgba(255,59,59,0.18),0_0_0_22px_rgba(255,59,59,0.08)]">
             <MapPin size={28} />
           </span>
@@ -405,7 +377,6 @@ function Closing({ canRegister, registrationUrl }: { canRegister: boolean; regis
 
   return (
     <section className="relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-[#2a0a0c] via-[#16161a] to-[#16161a] px-8 py-12 md:px-14 md:py-16">
-      <span aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#ff3b3b]/25 blur-[100px]" />
       <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="m-0 font-display text-[30px] font-extrabold leading-tight text-white md:text-[40px]">
@@ -448,7 +419,7 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title: string;
 
 function Chip({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-[15px] font-semibold text-white backdrop-blur">
+    <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-[15px] font-semibold text-white">
       <Icon size={16} className="text-[#ff5c5c]" />
       {children}
     </span>
@@ -491,7 +462,7 @@ function GhostButton({ href, children }: { href: string; children: ReactNode }) 
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="btn rounded-full border-white/20 bg-white/[0.04] px-7 py-4 text-[17px] text-white backdrop-blur hover:border-white/50 hover:text-white"
+      className="btn rounded-full border-white/20 bg-white/[0.04] px-7 py-4 text-[17px] text-white hover:border-white/50 hover:text-white"
     >
       {children}
     </a>
