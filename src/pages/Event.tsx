@@ -70,7 +70,9 @@ export function EventPage({ slug: fixedSlug }: { slug?: string }) {
   const details = copy.details ?? {};
   const cover = event.bannerUrl ?? event.photos[0];
   const canRegister = event.status === 'upcoming' && Boolean(event.registrationUrl);
-  const hasLocation = Boolean(copy.locationDescription || event.googleMapsUrl || event.locationPhotos?.length);
+  const hasLocation = Boolean(
+    copy.locationDescription || event.googleMapsUrl || event.coordinates || event.locationPhotos?.length,
+  );
 
   return (
     <div className="relative isolate overflow-hidden bg-[#0d0d10] text-[#e7e7ec]">
@@ -315,6 +317,12 @@ function Location({ event }: { event: EventInfo }) {
   const copy = event.translations[language] ?? event.translations.pt;
   const place = splitLocation(copy.location);
   const photo = event.locationPhotos?.[0];
+  // O link do Google, quando existe, abre direto no app que a maioria tem no
+  // celular; sem ele, as rotas do próprio OpenStreetMap.
+  const directions =
+    event.googleMapsUrl ??
+    (event.coordinates &&
+      `https://www.openstreetmap.org/directions?to=${event.coordinates.lat}%2C${event.coordinates.lng}`);
 
   return (
     <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.04] lg:grid-cols-[1.1fr_1fr]">
@@ -329,9 +337,9 @@ function Location({ event }: { event: EventInfo }) {
         {copy.locationDescription && (
           <p className="m-0 max-w-[60ch] text-[16px] leading-[1.75] text-[#c9c9d1]">{copy.locationDescription}</p>
         )}
-        {event.googleMapsUrl && (
+        {directions && (
           <a
-            href={event.googleMapsUrl}
+            href={directions}
             target="_blank"
             rel="noopener noreferrer"
             className="btn mt-2 rounded-full border-white/20 bg-white px-6 py-3 text-[15px] text-[#0d0d10] hover:border-white hover:bg-[#e7e7ec] hover:text-[#0d0d10]"
@@ -341,7 +349,9 @@ function Location({ event }: { event: EventInfo }) {
         )}
       </div>
 
-      {photo ? (
+      {event.coordinates ? (
+        <OsmMap lat={event.coordinates.lat} lng={event.coordinates.lng} title={place.name} />
+      ) : photo ? (
         <img src={photo} alt={place.name} loading="lazy" className="block h-full min-h-[260px] w-full object-cover" />
       ) : (
         // Sem foto do local, um "mapa" desenhado com a grade e o pino, para o
@@ -357,11 +367,35 @@ function Location({ event }: { event: EventInfo }) {
         </div>
       )}
 
-      {event.locationPhotos && event.locationPhotos.length > 1 && (
+      {/* Com mapa, a primeira foto não ocupou o lado direito do cartão. */}
+      {event.locationPhotos && event.locationPhotos.length > (event.coordinates ? 0 : 1) && (
         <div className="border-t border-white/[0.08] p-4 lg:col-span-2">
-          <Gallery photos={event.locationPhotos.slice(1)} name={place.name} />
+          <Gallery photos={event.locationPhotos.slice(event.coordinates ? 0 : 1)} name={place.name} />
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * O mapa embutido do OpenStreetMap: sem chave de API, sem dependência e sem
+ * rastreamento do visitante. Os tiles são claros, e o filtro os escurece para
+ * o mapa não abrir um buraco branco na página — o `hue-rotate` devolve à água
+ * e aos parques a cor que o `invert` trocou. A atribuição ao OSM vem dentro
+ * do próprio iframe.
+ */
+function OsmMap({ lat, lng, title }: { lat: number; lng: number; title: string }) {
+  const bbox = [lng - 0.006, lat - 0.004, lng + 0.006, lat + 0.004].join('%2C');
+  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`;
+
+  return (
+    <div className="relative min-h-[300px] bg-[#141418] lg:min-h-full">
+      <iframe
+        title={title}
+        src={src}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full border-0 [filter:invert(0.92)_hue-rotate(180deg)_saturate(0.7)_brightness(0.95)]"
+      />
     </div>
   );
 }

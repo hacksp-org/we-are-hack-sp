@@ -29,6 +29,8 @@ export interface EventInfo {
   registrationUrl?: string;
   bannerUrl?: string;
   googleMapsUrl?: string;
+  /** Ponto do mapa do OpenStreetMap no card de local da página do evento. */
+  coordinates?: { lat: number; lng: number };
   translations: {
     pt: EventCopy;
     en: EventCopy;
