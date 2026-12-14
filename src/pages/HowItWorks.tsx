@@ -30,10 +30,10 @@ export function HowItWorks() {
           <p className="label mb-2.5">// antes</p>
           <h2 className="h-section">Como entrar</h2>
         </div>
-        <ol className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
+        <ol className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4 max-md:gap-0">
           {before.map((item, i) => (
             <Reveal key={item.title} delay={i * 80}>
-              <li className="h-full rounded-card border border-line bg-card p-7">
+              <li className="h-full rounded-card border border-line bg-card p-7 max-md:rounded-none max-md:border-0 max-md:border-t max-md:bg-transparent max-md:px-0 max-md:py-5">
                 <span className="font-mono text-sm text-red">passo {i + 1}</span>
                 <h3 className="mb-2 mt-2 text-[22px] font-bold">{item.title}</h3>
                 <p className="leading-[1.6] text-muted">{item.body}</p>

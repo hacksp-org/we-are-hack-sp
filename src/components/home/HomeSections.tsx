@@ -33,10 +33,11 @@ export function EventsStrip() {
           </>
         }
       />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-[18px]">
-        {loading && [0, 1, 2].map((i) => <div key={i} className="min-h-[360px] animate-pulse rounded-card bg-card" />)}
+      {/* Phones: one event at a time in a sideways scroller, the next one peeking; from md up: the grid. */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-[18px] max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:gap-3 max-md:overflow-x-auto max-md:px-5 max-md:py-1 max-md:[scrollbar-width:none]">
+        {loading && [0, 1, 2].map((i) => <div key={i} className="min-h-[360px] animate-pulse rounded-card bg-card max-md:w-[78%] max-md:shrink-0" />)}
         {shown.map((event, i) => (
-          <Reveal key={event.id} delay={i * 80}>
+          <Reveal key={event.id} delay={i * 80} className="max-md:w-[78%] max-md:shrink-0 max-md:snap-start">
             <EventCard event={event} />
           </Reveal>
         ))}
@@ -84,7 +85,7 @@ export function Community() {
           )}
           <BaseShards />
           <div className="relative flex flex-col items-center px-6 pb-[clamp(90px,9vw,130px)] pt-[clamp(36px,5vw,64px)]">
-            <Mascot kind="coding" className="w-[180px]" alt="Capivara do Hack SP programando no notebook" />
+            <Mascot kind="coding" className="w-[180px] max-md:w-[120px]" alt="Capivara do Hack SP programando no notebook" />
             <p className="mb-2.5 mt-6 font-mono text-sm text-red">// comunidade</p>
             <h2 className="max-w-[720px] text-[clamp(32px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em]">
               O evento acaba. A resenha continua no Discord.
@@ -128,7 +129,7 @@ export function HomeFaq() {
 }
 
 export function TransparencyTeaser() {
-  const card = 'h-full rounded-3xl border border-line bg-card p-7 text-center';
+  const card = 'h-full rounded-3xl border border-line bg-card p-7 text-center max-md:rounded-none max-md:border-0 max-md:border-t max-md:bg-transparent max-md:px-0 max-md:text-left';
   return (
     <section id="transparencia" className="shell relative z-[1] py-16">
       <SectionHead
@@ -143,7 +144,7 @@ export function TransparencyTeaser() {
           </>
         }
       />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[18px]">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[18px] max-md:gap-0">
         <Reveal>
           <div className={card}>
             <h3 className="mb-2 text-[21px] font-bold">Finanças públicas</h3>
@@ -161,7 +162,7 @@ export function TransparencyTeaser() {
           </div>
         </Reveal>
         <Reveal delay={160}>
-          <div className="h-full rounded-3xl bg-red p-7 text-center">
+          <div className="h-full rounded-3xl bg-red p-7 text-center max-md:mt-4">
             <h3 className="mb-2 text-[21px] font-bold">Apoie ou ajude a fazer</h3>
             <p className="mb-4 leading-normal">Doe, patrocine ou entre pro time de voluntários. O Hack SP é feito por estudantes.</p>
             <div className="flex flex-wrap justify-center gap-2">
@@ -187,7 +188,7 @@ export function FinalCta() {
         <PhotoStrip photos={images.finalCta} count={4} tone="#e0606b" />
         <div aria-hidden="true" className="absolute inset-0 bg-red/85" />
         <PanelShards />
-        <div className="relative flex flex-col items-center px-6 pb-[130px] pt-[120px]">
+        <div className="relative flex flex-col items-center px-6 pb-[130px] pt-[120px] max-md:pb-[100px] max-md:pt-[90px]">
           <Reveal>
             <h2 className="h-display max-w-[820px] text-[clamp(44px,6.4vw,92px)]">Pronto pra decolar?</h2>
           </Reveal>

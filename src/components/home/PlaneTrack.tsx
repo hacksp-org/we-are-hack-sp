@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { prefersReducedMotion } from '../../lib/motion';
 import { images } from '../../content/images';
 
@@ -15,11 +15,31 @@ import { images } from '../../content/images';
 const PATH =
   'M 860 45 C 860 110, 140 90, 140 160 C 140 230, 860 220, 860 300 C 860 380, 140 370, 140 450 C 140 530, 860 520, 860 600 C 860 680, 160 670, 160 760 C 160 860, 380 900, 520 930 L 760 935';
 
+/**
+ * Phones: the page is narrow and very tall, so the desktop zigzag turns into a
+ * steep scribble across the text. This one stays in a calm wave on the right
+ * and lands in the bottom corner of the last card, clear of its text.
+ */
+const PATH_COMPACT =
+  'M 830 28 C 830 100, 620 90, 620 170 C 620 240, 820 230, 820 300 C 820 370, 620 360, 620 430 C 620 500, 820 490, 820 560 C 820 630, 620 620, 620 690 C 620 760, 800 770, 700 850 C 650 900, 520 960, 400 982 L 300 988';
+
+const PHONE = '(max-width: 767px)';
+
 export function PlaneTrack({ children }: { children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
   const line = useRef<SVGPathElement>(null);
   const trail = useRef<SVGPathElement>(null);
   const plane = useRef<HTMLImageElement>(null);
+  const [compact, setCompact] = useState(() => window.matchMedia(PHONE).matches);
+
+  useEffect(() => {
+    const query = window.matchMedia(PHONE);
+    const update = () => setCompact(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  const d = compact ? PATH_COMPACT : PATH;
 
   useEffect(() => {
     const box = track.current;
@@ -73,15 +93,15 @@ export function PlaneTrack({ children }: { children: ReactNode }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [compact]);
 
   return (
     <div ref={track} className="relative">
       <svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible">
-        <path ref={line} d={PATH} fill="none" stroke="#fff" strokeOpacity="0.2" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        <path ref={trail} d={PATH} fill="none" stroke="#FA1629" strokeWidth="3" strokeLinecap="round" pathLength={1000} strokeDasharray="1000" strokeDashoffset="1000" vectorEffect="non-scaling-stroke" />
+        <path ref={line} d={d} fill="none" stroke="#fff" strokeOpacity="0.2" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path ref={trail} d={d} fill="none" stroke="#FA1629" strokeWidth="3" strokeLinecap="round" pathLength={1000} strokeDasharray="1000" strokeDashoffset="1000" vectorEffect="non-scaling-stroke" />
       </svg>
-      <img ref={plane} src={images.mascots.plane} alt="" className="pointer-events-none absolute left-0 top-0 z-0 w-[120px] will-change-transform md:w-[250px]" style={{ transform: 'translate(-999px, 0)' }} />
+      <img ref={plane} src={images.mascots.plane} alt="" className="pointer-events-none absolute left-0 top-0 z-0 w-[88px] will-change-transform md:w-[250px]" style={{ transform: 'translate(-999px, 0)' }} />
       {children}
     </div>
   );

@@ -76,9 +76,9 @@ function EventDetails({ event }: { event: EventInfo }) {
       </section>
 
       <section className="shell pt-7">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5 max-md:gap-0 max-md:overflow-hidden max-md:rounded-[22px] max-md:border max-md:border-line max-md:bg-card">
           {facts.map((fact) => (
-            <div key={fact.label} className="rounded-[22px] border border-line bg-card p-[22px]">
+            <div key={fact.label} className="rounded-[22px] border border-line bg-card p-[22px] max-md:rounded-none max-md:border-0 max-md:border-b max-md:border-line max-md:bg-transparent max-md:py-4 last:max-md:border-b-0">
               <p className="font-mono text-xs text-faint">{fact.label}</p>
               <p className="mt-1.5 font-bold leading-snug">{fact.value}</p>
             </div>

@@ -12,7 +12,7 @@ export function EventCard({ event }: { event: EventInfo }) {
   return (
     <Link
       to={paths.event(event.id)}
-      className="relative block min-h-[360px] overflow-hidden rounded-card transition-transform duration-200 hover:-translate-y-1 hover:-rotate-1"
+      className="relative block min-h-[360px] overflow-hidden max-md:min-h-[340px] rounded-card transition-transform duration-200 hover:-translate-y-1 hover:-rotate-1"
       style={{ background: theme.bg, color: theme.fg }}
     >
       <Photo src={coverOf(event)} tone={theme.bg} />
