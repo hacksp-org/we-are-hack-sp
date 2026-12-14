@@ -9,6 +9,7 @@ export const links = {
   account: 'https://account.hacksp.org',
   discord: 'https://discord.gg/kN4aTeVezX',
   github: 'https://github.com/hacksp-org',
+  instagram: 'https://www.instagram.com/hacksp-org/',
   hcbTransactions: 'https://hcb.hackclub.com/hack-sp/transactions',
   hcbDonate: 'https://hcb.hackclub.com/donations/start/hack-sp',
   volunteerForm: 'https://forms.gle/8hrBcmLVd3mJqwR27',

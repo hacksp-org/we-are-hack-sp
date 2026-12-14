@@ -50,6 +50,7 @@ export function Footer() {
             <Column title="Fala com a gente">
               <CopyEmail className={linkClass} />
               <a href={links.discord} className={linkClass}>Discord</a>
+              <a href={links.instagram} className={linkClass}>Instagram</a>
               <a href={links.github} className={linkClass}>GitHub</a>
               <Link to={paths.volunteer} className={linkClass}>Ser voluntário</Link>
             </Column>
