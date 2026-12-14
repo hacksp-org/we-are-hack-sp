@@ -189,6 +189,13 @@
   75% { transform: translateY(-4px) rotate(-3deg); }
 }
 .wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+@keyframes sway {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(3px, -3px) rotate(0.4deg); }
+  66% { transform: translate(-2px, 2px) rotate(-0.4deg); }
+}
+.sway { animation: sway 4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
+  .sway { animation: none; }
   .wiggle { animation: none; }
 }

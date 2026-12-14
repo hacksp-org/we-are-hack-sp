@@ -71,7 +71,7 @@ export function EditionTrail() {
             <span aria-hidden="true" className="flex h-[70px] w-[70px] shrink-0 items-center justify-center md:h-[94px] md:w-[94px]">
               <span className="h-3.5 w-3.5 rounded-full border-2" style={{ background: edition.bg, borderColor: edition.fg }} />
             </span>
-            <EditionCard edition={edition} number={i + 1} />
+            <EditionCard edition={edition} number={i + 1} active={i === near} />
           </li>
         </Reveal>
       ))}
@@ -97,7 +97,7 @@ function TravellingStar({ edition, y }: { edition: Edition; y: number }) {
   );
 }
 
-function EditionCard({ edition, number }: { edition: Edition; number: number }) {
+function EditionCard({ edition, number, active }: { edition: Edition; number: number; active: boolean }) {
   // Date comes from events.json for editions that have an event.
   const { event } = useEvent(edition.eventId ?? '');
   const when = event?.translations.pt.date ?? edition.when;
@@ -127,19 +127,29 @@ function EditionCard({ edition, number }: { edition: Edition; number: number }) 
     </>
   );
 
-  const className = 'min-w-0 flex-1 rounded-card p-6 md:p-8';
+  const className = 'rounded-card p-6 md:p-8';
   const style = { background: edition.bg, color: edition.fg };
 
-  if (edition.eventId && !soon) {
-    return (
+  // The banner the star is at looks selected: full colour, a little bigger, a little restless.
+  // The others step back. Three nested boxes because scale, sway and hover all use transform.
+  const card =
+    edition.eventId && !soon ? (
       <Link to={paths.event(edition.eventId)} className={`${className} block transition-transform hover:-translate-y-1`} style={style}>
         {body}
       </Link>
+    ) : (
+      <div aria-disabled="true" className={`${className} select-none border border-dashed`} style={{ ...style, borderColor: `${edition.fg}55` }}>
+        {body}
+      </div>
     );
-  }
+
   return (
-    <div aria-disabled="true" className={`${className} select-none border border-dashed`} style={{ ...style, borderColor: `${edition.fg}55`, opacity: 0.88 }}>
-      {body}
+    <div
+      className={`min-w-0 flex-1 transition-[transform,filter,opacity] duration-500 ease-out ${
+        active ? 'scale-[1.03] opacity-100' : 'scale-100 opacity-60 saturate-[0.35]'
+      }`}
+    >
+      <div className={active ? 'sway' : ''}>{card}</div>
     </div>
   );
 }
