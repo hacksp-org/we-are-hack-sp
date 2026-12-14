@@ -7,7 +7,6 @@ const SITE_LINKS = [
   { href: '#comunidade', key: 'nav.community' },
   { href: '#sobre', key: 'nav.about' },
   { href: '#transparencia', key: 'nav.transparency' },
-  { href: '#sponsors', key: 'nav.sponsors' },
   { href: '#apoie', key: 'nav.support' },
 ] as const;
 

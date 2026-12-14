@@ -19,4 +19,8 @@ export const sponsors = [
     alt: 'Taqtile',
     src: cdn('sponsors/taqtile-logo-black.png'),
   },
+  {
+    alt: 'NewHack',
+    src: cdn('sponsors/newhack-white.avif'),
+  },
 ];
