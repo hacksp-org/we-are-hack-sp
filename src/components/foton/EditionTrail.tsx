@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { editions, type Edition } from '../../content/foton';
 import { useEvent } from '../../lib/events';
@@ -5,40 +6,93 @@ import { paths } from '../../lib/paths';
 import { Reveal } from '../ui/Reveal';
 
 /**
- * The Fóton editions as a trail: a dashed line down the page, one Estrelinha
- * per stop. An edition with an event page is a link; the others are
+ * The Fóton editions as a trail: a dashed line down the page and one
+ * Estrelinha that walks down it as you scroll, stopping at each edition's
+ * banner. An edition with an event page is a link; the others are
  * "em breve" and deliberately not clickable.
  */
 export function EditionTrail() {
+  const listRef = useRef<HTMLOListElement>(null);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const [y, setY] = useState<number | null>(null); // star centre, px from the top of the list
+  const [near, setNear] = useState(0); // edition the star is closest to
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+
+    const place = () => {
+      frame = 0;
+      const list = listRef.current;
+      const items = itemRefs.current.filter((el): el is HTMLLIElement => el !== null);
+      if (!list || items.length === 0) return;
+      // Where each banner's centre sits inside the list. Measured on screen, because
+      // offsetTop is relative to Reveal's wrapper, not to the list.
+      const top = list.getBoundingClientRect().top;
+      const centres = items.map((el) => {
+        const box = el.getBoundingClientRect();
+        return box.top - top + box.height / 2;
+      });
+      // The star follows the middle of the screen, between the first and last banner.
+      const focus = window.innerHeight * 0.5 - top;
+      const clamped = Math.min(Math.max(focus, centres[0]), centres[centres.length - 1]);
+      let nearest = 0;
+      centres.forEach((c, i) => {
+        if (Math.abs(c - clamped) < Math.abs(centres[nearest] - clamped)) nearest = i;
+      });
+      setNear(nearest);
+      // Reduced motion: no gliding, the star just sits at the banner in view.
+      setY(reduce ? centres[nearest] : clamped);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(place);
+    };
+
+    place();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    const settle = setTimeout(place, 600); // banners change height once events.json arrives
+    return () => {
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      clearTimeout(settle);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <ol className="relative mx-auto flex max-w-[920px] flex-col gap-8">
+    <ol ref={listRef} className="relative mx-auto flex max-w-[920px] flex-col gap-8">
       <span aria-hidden="true" className="absolute bottom-10 left-[34px] top-10 w-0 border-l-2 border-dashed border-white/25 md:left-[46px]" />
       {editions.map((edition, i) => (
         <Reveal key={edition.id} delay={i * 100}>
-          <li className="relative flex items-start gap-4 md:gap-8">
-            <Star edition={edition} index={i} />
+          <li ref={(el) => {
+              itemRefs.current[i] = el;
+            }} className="relative flex items-start gap-4 md:gap-8">
+            <span aria-hidden="true" className="flex h-[70px] w-[70px] shrink-0 items-center justify-center md:h-[94px] md:w-[94px]">
+              <span className="h-3.5 w-3.5 rounded-full border-2" style={{ background: edition.bg, borderColor: edition.fg }} />
+            </span>
             <EditionCard edition={edition} number={i + 1} />
           </li>
         </Reveal>
       ))}
+      {y !== null && <TravellingStar edition={editions[near]} y={y} />}
     </ol>
   );
 }
 
-function Star({ edition, index }: { edition: Edition; index: number }) {
+function TravellingStar({ edition, y }: { edition: Edition; y: number }) {
   const soon = edition.status === 'soon';
   return (
     <span
       aria-hidden="true"
-      className="relative z-[1] flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full border-2 md:h-[94px] md:w-[94px]"
-      style={{ background: edition.bg, borderColor: soon ? `${edition.fg}55` : edition.fg }}
+      className="pointer-events-none absolute left-0 top-0 z-[2] flex h-[70px] w-[70px] items-center justify-center rounded-full border-2 transition-[transform,background-color,border-color] duration-300 ease-out md:h-[94px] md:w-[94px]"
+      style={{
+        transform: `translateY(${y}px) translateY(-50%)`,
+        background: edition.bg,
+        borderColor: soon ? `${edition.fg}88` : edition.fg,
+      }}
     >
-      <img
-        src={edition.star}
-        alt=""
-        className={`float h-[78%] w-[78%] object-contain ${soon ? 'opacity-70 saturate-50' : ''}`}
-        style={{ animationDelay: `${index * -1.4}s` }}
-      />
+      <img src={edition.star} alt="" className="wiggle h-[78%] w-[78%] object-contain" />
     </span>
   );
 }

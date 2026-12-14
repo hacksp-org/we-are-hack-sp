@@ -181,12 +181,14 @@
   @apply block font-mono text-xs uppercase text-red;
 }
 
-/* Estrelinha floating at each stop of the Fóton trail. */
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-6px) rotate(3deg); }
+/* The Estrelinha that walks down the Fóton trail: always a little restless. */
+@keyframes wiggle {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  25% { transform: translateY(-5px) rotate(4deg); }
+  50% { transform: translateY(0) rotate(9deg); }
+  75% { transform: translateY(-4px) rotate(-3deg); }
 }
-.float { animation: float 5s ease-in-out infinite; }
+.wiggle { animation: wiggle 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .float { animation: none; }
+  .wiggle { animation: none; }
 }
