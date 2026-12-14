@@ -172,7 +172,7 @@ export function Join() {
   const progressIndex = STEP_ORDER.indexOf(step === 'dependentes' ? 'codigo' : step);
 
   return (
-    <section className="shell flex flex-wrap items-start gap-8 pb-24 pt-[140px]">
+    <section className="shell flex flex-wrap items-start gap-8 pb-24 pt-[140px] max-md:pt-[108px]">
       <div className="min-w-0 flex-[1_1_620px]">
         <p className="label mb-3">// inscrição</p>
         <div className="mb-8 flex gap-1.5" aria-hidden="true">
@@ -186,8 +186,8 @@ export function Join() {
 
         {step === 'perfil' && (
           <>
-            <h1 className="h-display text-[clamp(36px,4.6vw,56px)]">Quem é você nessa história?</h1>
-            <p className="mt-3 text-lg text-muted">Escolhe o que mais combina. Dá pra mudar depois.</p>
+            <h1 className="h-display text-[clamp(36px,4.6vw,56px)] max-md:text-[30px]">Quem é você nessa história?</h1>
+            <p className="mt-3 text-lg text-muted max-md:text-base">Escolhe o que mais combina. Dá pra mudar depois.</p>
             <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3" role="radiogroup" aria-label="Perfil">
               {categories.map((c) => {
                 const on = c.id === category;
@@ -216,8 +216,8 @@ export function Join() {
 
         {step === 'dados' && (
           <form onSubmit={submitDetails}>
-            <h1 className="h-display text-[clamp(36px,4.6vw,56px)]">Seus dados</h1>
-            <p className="mt-3 text-lg text-muted">Pedimos só o necessário pro evento acontecer. Nada é vendido, nunca.</p>
+            <h1 className="h-display text-[clamp(36px,4.6vw,56px)] max-md:text-[30px]">Seus dados</h1>
+            <p className="mt-3 text-lg text-muted max-md:text-base">Pedimos só o necessário pro evento acontecer. Nada é vendido, nunca.</p>
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {commonFields.map((field) => (
                 <div key={field.name} className="sm:col-span-2">
@@ -254,8 +254,8 @@ export function Join() {
 
         {step === 'codigo' && pending && (
           <form onSubmit={submitCode}>
-            <h1 className="h-display text-[clamp(36px,4.6vw,56px)]">Confere seu e-mail</h1>
-            <p className="mt-3 text-lg text-muted">
+            <h1 className="h-display text-[clamp(36px,4.6vw,56px)] max-md:text-[30px]">Confere seu e-mail</h1>
+            <p className="mt-3 text-lg text-muted max-md:text-base">
               Mandamos um código de 6 dígitos para <b className="text-white">{pending.email}</b>.
             </p>
             <label htmlFor="field-code" className="mt-7 block text-sm font-bold">
@@ -290,8 +290,8 @@ export function Join() {
 
         {step === 'dependentes' && pending && (
           <>
-            <h1 className="h-display text-[clamp(36px,4.6vw,56px)]">Quem vai participar?</h1>
-            <p className="mt-3 text-lg text-muted">Cadastra cada filho ou dependente. Pode adicionar quantos quiser.</p>
+            <h1 className="h-display text-[clamp(36px,4.6vw,56px)] max-md:text-[30px]">Quem vai participar?</h1>
+            <p className="mt-3 text-lg text-muted max-md:text-base">Cadastra cada filho ou dependente. Pode adicionar quantos quiser.</p>
             {dependents.length > 0 && (
               <ul className="mt-6 flex flex-wrap gap-2">
                 {dependents.map((name) => (
@@ -320,8 +320,8 @@ export function Join() {
         {step === 'pronto' && (
           <div className="flex flex-col items-start">
             <Mascot kind="plane" className="w-full max-w-[420px]" />
-            <h1 className="h-display mt-6 text-[clamp(36px,4.6vw,56px)]">Conta criada. Bora!</h1>
-            <p className="mt-3 text-lg text-muted">Agora é só escolher o hackathon pela sua conta. No dia, mostra o QR do crachá na entrada.</p>
+            <h1 className="h-display mt-6 text-[clamp(36px,4.6vw,56px)] max-md:text-[30px]">Conta criada. Bora!</h1>
+            <p className="mt-3 text-lg text-muted max-md:text-base">Agora é só escolher o hackathon pela sua conta. No dia, mostra o QR do crachá na entrada.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button href={links.account}>Ir para minha conta</Button>
               <Button to={paths.hackathons} variant="outline">

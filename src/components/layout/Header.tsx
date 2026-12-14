@@ -42,7 +42,7 @@ export function Header({ current }: { current: NavId }) {
             : 'max-w-[1320px] border-transparent bg-transparent'
         }`}
       >
-        <Link to={paths.home} aria-label="Hack SP, início" className="shrink-0">
+        <Link to={paths.home} aria-label="Hack SP, início" className="shrink-0 max-md:-my-2.5 max-md:py-2.5">
           <img src={images.logoWhite} alt="Hack SP" className="block h-6" />
         </Link>
 

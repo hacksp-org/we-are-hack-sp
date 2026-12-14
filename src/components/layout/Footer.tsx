@@ -7,12 +7,13 @@ import { paths } from '../../lib/paths';
 import { Button } from '../ui/Button';
 import { CopyEmail } from './CopyEmail';
 
-const linkClass = 'text-[#c9c9c9] hover:text-white';
+// Phones: each link is a 43px-tall touch target; the spacing comes from the padding, not the gap.
+const linkClass = 'text-[#c9c9c9] hover:text-white max-md:block max-md:py-2.5';
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2.5">
-      <b>{title}</b>
+    <div className="flex flex-col gap-2.5 max-md:gap-0">
+      <b className="max-md:pb-1">{title}</b>
       {children}
     </div>
   );

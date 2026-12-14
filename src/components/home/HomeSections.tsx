@@ -34,10 +34,10 @@ export function EventsStrip() {
         }
       />
       {/* Phones: one event at a time in a sideways scroller, the next one peeking; from md up: the grid. */}
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-[18px] max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:gap-3 max-md:overflow-x-auto max-md:px-5 max-md:py-1 max-md:[scrollbar-width:none]">
-        {loading && [0, 1, 2].map((i) => <div key={i} className="min-h-[360px] animate-pulse rounded-card bg-card max-md:w-[78%] max-md:shrink-0" />)}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-[18px] max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:px-[11vw] max-md:py-1 max-md:[scrollbar-width:none]">
+        {loading && [0, 1, 2].map((i) => <div key={i} className="min-h-[360px] animate-pulse rounded-card bg-card max-md:w-[78vw] max-md:shrink-0" />)}
         {shown.map((event, i) => (
-          <Reveal key={event.id} delay={i * 80} className="max-md:w-[78%] max-md:shrink-0 max-md:snap-start">
+          <Reveal key={event.id} delay={i * 80} className="max-md:w-[78vw] max-md:shrink-0 max-md:snap-center">
             <EventCard event={event} />
           </Reveal>
         ))}
@@ -87,10 +87,10 @@ export function Community() {
           <div className="relative flex flex-col items-center px-6 pb-[clamp(90px,9vw,130px)] pt-[clamp(36px,5vw,64px)]">
             <Mascot kind="coding" className="w-[180px] max-md:w-[120px]" alt="Capivara do Hack SP programando no notebook" />
             <p className="mb-2.5 mt-6 font-mono text-sm text-red">// comunidade</p>
-            <h2 className="max-w-[720px] text-[clamp(32px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em]">
+            <h2 className="max-w-[720px] text-[clamp(32px,4vw,48px)] max-md:text-[26px] font-bold leading-[1.06] tracking-[-0.025em]">
               O evento acaba. A resenha continua no Discord.
             </h2>
-            <p className="mt-4 max-w-[560px] text-lg leading-[1.55] text-[#d0d0d0]">
+            <p className="mt-4 max-w-[560px] text-lg leading-[1.55] text-[#d0d0d0] max-md:text-base">
               Tira dúvida, acha seu time, mostra o que tá fazendo e conhece gente que curte tecnologia.
             </p>
             <CodeSnippet code="// a resenha continua aqui" className="mt-4" />
@@ -147,14 +147,14 @@ export function TransparencyTeaser() {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[18px] max-md:gap-0">
         <Reveal>
           <div className={card}>
-            <h3 className="mb-2 text-[21px] font-bold">Finanças públicas</h3>
+            <h3 className="mb-2 text-[21px] font-bold max-md:text-lg">Finanças públicas</h3>
             <p className="mb-4 leading-normal text-muted">Cada entrada e saída fica pública no HCB, a plataforma financeira do Hack Club, nosso patrocinador fiscal.</p>
             <TextLink href={links.hcbTransactions}>ver no HCB →</TextLink>
           </div>
         </Reveal>
         <Reveal delay={80}>
           <div className={card}>
-            <h3 className="mb-2 text-[21px] font-bold">Código aberto</h3>
+            <h3 className="mb-2 text-[21px] font-bold max-md:text-lg">Código aberto</h3>
             <p className="mb-4 leading-normal text-muted">Este site e nossas ferramentas são públicos. Qualquer pessoa pode olhar, reutilizar e contribuir.</p>
             <CodeSnippet code="git clone hacksp-org/site" className="mb-4" />
             <br />
@@ -163,7 +163,7 @@ export function TransparencyTeaser() {
         </Reveal>
         <Reveal delay={160}>
           <div className="h-full rounded-3xl bg-red p-7 text-center max-md:mt-4">
-            <h3 className="mb-2 text-[21px] font-bold">Apoie ou ajude a fazer</h3>
+            <h3 className="mb-2 text-[21px] font-bold max-md:text-lg">Apoie ou ajude a fazer</h3>
             <p className="mb-4 leading-normal">Doe, patrocine ou entre pro time de voluntários. O Hack SP é feito por estudantes.</p>
             <div className="flex flex-wrap justify-center gap-2">
               <Button href={links.hcbDonate} variant="light" size="sm" className="!text-red">
@@ -190,14 +190,14 @@ export function FinalCta() {
         <PanelShards />
         <div className="relative flex flex-col items-center px-6 pb-[130px] pt-[120px] max-md:pb-[100px] max-md:pt-[90px]">
           <Reveal>
-            <h2 className="h-display max-w-[820px] text-[clamp(44px,6.4vw,92px)]">Pronto pra decolar?</h2>
+            <h2 className="h-display max-w-[820px] text-[clamp(44px,6.4vw,92px)] max-md:text-[34px]">Pronto pra decolar?</h2>
           </Reveal>
-          <p className="mt-5 max-w-[560px] text-xl">Cria sua conta, escolhe o hackathon e pronto. No dia, é só mostrar o QR do crachá na entrada.</p>
+          <p className="mt-5 max-w-[560px] text-xl max-md:text-base">Cria sua conta, escolhe o hackathon e pronto. No dia, é só mostrar o QR do crachá na entrada.</p>
           <div className="mt-[34px] flex flex-col items-center gap-3.5">
             <Button to={paths.join} variant="dark" size="big">
               Criar minha conta
             </Button>
-            <a href={links.account} className="font-mono text-sm text-white underline underline-offset-4">
+            <a href={links.account} className="font-mono text-sm text-white underline underline-offset-4 max-md:inline-block max-md:py-3">
               já tenho conta →
             </a>
           </div>

@@ -22,7 +22,7 @@ export function StepCards() {
               <span className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-red font-mono font-bold text-white max-md:row-span-3 max-md:self-start max-md:bg-white max-md:text-red`}>
                 {i + 1}
               </span>
-              <h3 className="mb-1.5 mt-[18px] text-[21px] font-bold max-md:mt-2.5">{step.title}</h3>
+              <h3 className="mb-1.5 mt-[18px] text-[21px] font-bold max-md:mt-2.5 max-md:text-lg">{step.title}</h3>
               <p className={`text-base leading-normal ${last ? 'text-[#333]' : 'text-muted'} max-md:text-white/85`}>{step.body}</p>
               {step.snippet && <CodeSnippet code={step.snippet} className="mt-4 max-md:col-start-2 max-md:self-start" />}
             </div>

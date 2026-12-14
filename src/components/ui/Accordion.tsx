@@ -17,7 +17,7 @@ export function Accordion({ items, initiallyOpen = 0 }: { items: { question: str
               onClick={() => setOpen(isOpen ? -1 : i)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="flex min-h-[58px] w-full items-center justify-between gap-3 px-[22px] py-3.5 text-left text-[17px] font-bold text-white"
+              className="flex min-h-[58px] w-full items-center justify-between gap-3 px-[22px] py-3.5 text-left text-[17px] max-md:min-h-[52px] max-md:px-4 max-md:text-base font-bold text-white"
             >
               {item.question}
               <span aria-hidden="true" className="font-mono text-[22px] text-red">

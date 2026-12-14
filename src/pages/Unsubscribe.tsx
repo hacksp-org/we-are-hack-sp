@@ -103,7 +103,7 @@ export function Unsubscribe() {
 function Message({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   return (
     <>
-      <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.02em]">{title}</h1>
+      <h1 className="text-[40px] max-md:text-[30px] font-bold leading-[1.08] tracking-[-0.02em]">{title}</h1>
       <p className="mt-4 text-lg leading-[1.55] text-muted">{body}</p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">{children}</div>
     </>

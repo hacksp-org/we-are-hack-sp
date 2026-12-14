@@ -20,7 +20,7 @@ export function Hackathons() {
       <PageHead label="hackathons" title="Tudo o que o Hack SP já fez, e o que vem por aí." />
 
       <section className="shell pb-14">
-        <h2 className="mb-4 text-2xl font-bold">Próximos</h2>
+        <h2 className="mb-4 text-2xl max-md:text-xl font-bold">Próximos</h2>
         {upcoming.length ? (
           <div className="flex flex-col gap-[18px]">
             {upcoming.map((event) => (
@@ -32,7 +32,7 @@ export function Hackathons() {
             <div className="flex flex-wrap items-center gap-6 rounded-card border-2 border-dashed border-white/30 p-7">
               <Mascot kind="hoodie" className="w-[150px]" />
               <div className="min-w-[240px] flex-1">
-                <h3 className="text-[22px] font-bold">O próximo hackathon ainda tá sendo preparado.</h3>
+                <h3 className="text-[22px] max-md:text-lg font-bold">O próximo hackathon ainda tá sendo preparado.</h3>
                 <p className="mt-2 text-muted">Cria sua conta agora: quando abrir, você fica sabendo primeiro, por e-mail.</p>
               </div>
               <Button to={paths.join}>Quero participar</Button>
@@ -42,7 +42,7 @@ export function Hackathons() {
       </section>
 
       <section className="shell pb-24">
-        <h2 className="mb-4 text-2xl font-bold">Já aconteceram</h2>
+        <h2 className="mb-4 text-2xl max-md:text-xl font-bold">Já aconteceram</h2>
         {loading && <div className="h-80 animate-pulse rounded-[28px] bg-card" />}
         {failed && <p className="text-faint">Não deu pra carregar os eventos agora. Tenta de novo daqui a pouco.</p>}
         <div className="flex flex-col gap-[18px]">
@@ -71,7 +71,7 @@ function EventRow({ event }: { event: EventInfo }) {
           <span className="font-mono text-[13px]">
             {pt.date} · {pt.location.split(' - ')[0]}
           </span>
-          <h3 className="text-[clamp(40px,4.6vw,64px)] font-bold leading-none tracking-tightest" style={{ textShadow: theme.titleShadow }}>
+          <h3 className="text-[clamp(40px,4.6vw,64px)] max-md:text-[32px] font-bold leading-none tracking-tightest" style={{ textShadow: theme.titleShadow }}>
             {theme.title || event.name}
           </h3>
           {theme.partner && <p className="font-bold">{theme.partner}</p>}

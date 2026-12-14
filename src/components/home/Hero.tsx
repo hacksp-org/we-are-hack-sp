@@ -31,10 +31,10 @@ export function Hero() {
         style={{ background: 'linear-gradient(180deg, rgba(21,21,21,.45) 0%, rgba(21,21,21,.2) 40%, rgba(21,21,21,.35) 75%, #151515 100%)' }}
       />
 
-      <div className="relative max-w-[960px] px-6 pb-20 pt-[120px]">
+      <div className="relative max-w-[960px] px-6 pb-20 pt-[120px] max-md:pb-16 max-md:pt-[100px]">
         <p className="mb-[22px] inline-block rounded-full bg-red px-4 py-[7px] font-mono text-[13px] font-medium">hackathons de graça · São Paulo</p>
-        <TypedTitle parts={title} className="h-display text-[clamp(44px,6.4vw,92px)]" />
-        <p className="mx-auto mt-6 max-w-[600px] text-xl leading-normal text-[#e6e6e6]">
+        <TypedTitle parts={title} className="h-display text-[clamp(44px,6.4vw,92px)] max-md:text-[34px]" />
+        <p className="mx-auto mt-6 max-w-[600px] text-xl leading-normal text-[#e6e6e6] max-md:text-base">
           Hackathons feitos por e para estudantes do Ensino Médio. Não precisa saber programar: tem comida, mentoria, prêmio e gente nova pra conhecer.
         </p>
         <div className="mt-9 flex flex-col items-center gap-3.5">

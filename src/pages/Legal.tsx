@@ -48,7 +48,7 @@ export function Legal({ doc }: { doc: LegalDoc }) {
   const content = body.replace(/^\s*#\s+.+\n/, '');
 
   return (
-    <div className="shell flex flex-wrap items-start gap-12 pb-24 pt-[140px]">
+    <div className="shell flex flex-wrap items-start gap-12 pb-24 pt-[140px] max-md:pt-[108px]">
       <nav aria-label="Documentos" className="flex max-w-none flex-[1_1_100%] gap-1.5 overflow-x-auto md:max-w-[260px] md:flex-[1_1_220px] md:flex-col md:gap-1">
         <p className="mb-2.5 hidden font-mono text-xs text-faint md:block">DOCUMENTOS</p>
         {Object.entries(documents).map(([key, item]) => (
@@ -63,7 +63,7 @@ export function Legal({ doc }: { doc: LegalDoc }) {
         ))}
       </nav>
       <article className="doc min-w-0 max-w-prose flex-[999_1_560px]">
-        <h1 className="text-[clamp(36px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.025em]">{meta.title ?? title}</h1>
+        <h1 className="text-[clamp(36px,4.4vw,52px)] max-md:text-[30px] font-bold leading-[1.05] tracking-[-0.025em]">{meta.title ?? title}</h1>
         {meta.updated && <p className="mt-3 font-mono text-[13px] text-faint">Atualizado em {formatDate(meta.updated)}</p>}
         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
           {content}

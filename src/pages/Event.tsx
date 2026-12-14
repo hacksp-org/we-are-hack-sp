@@ -51,7 +51,7 @@ function EventDetails({ event }: { event: EventInfo }) {
   return (
     <>
       <section className="px-4 pt-[100px]">
-        <div className="relative flex min-h-[560px] items-end overflow-hidden rounded-panel" style={{ background: theme.bg, color: theme.fg }}>
+        <div className="relative flex min-h-[560px] items-end max-md:min-h-[440px] overflow-hidden rounded-panel" style={{ background: theme.bg, color: theme.fg }}>
           <Photo src={coverOf(event)} tone={theme.bg} alt="" />
           {/* Bottom-up: the cover can be artwork with its own text (Fóton's banner), so the title area stays solid. */}
           <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(0deg, ${theme.bg} 0%, ${theme.bg}f2 30%, ${theme.bg}99 58%, ${theme.bg}26 100%)` }} />
@@ -62,15 +62,15 @@ function EventDetails({ event }: { event: EventInfo }) {
                 {upcoming ? 'inscrições abertas' : 'evento encerrado'}
               </span>
               {inSeries && (
-                <Link to={paths.foton} className="inline-block rounded-full border-[1.5px] border-current px-3 py-1.5 font-mono text-[13px]">
+                <Link to={paths.foton} className="inline-block rounded-full border-[1.5px] border-current px-3 py-1.5 font-mono text-[13px] max-md:py-2.5">
                   {inSeries.number === 1 ? '1º hackathon do Fóton' : `Fóton · edição ${inSeries.number}`} →
                 </Link>
               )}
             </div>
-            <h1 className="mt-[18px] text-[clamp(48px,7vw,96px)] font-bold leading-[0.95] tracking-[-0.035em]" style={{ textShadow: theme.titleShadow }}>
+            <h1 className="mt-[18px] text-[clamp(48px,7vw,96px)] max-md:text-[36px] font-bold leading-[0.95] tracking-[-0.035em]" style={{ textShadow: theme.titleShadow }}>
               {event.name.split('|')[0].trim()}
             </h1>
-            {theme.partner && <p className="mt-3.5 text-[22px] font-bold">{theme.partner}</p>}
+            {theme.partner && <p className="mt-3.5 text-[22px] max-md:text-lg font-bold">{theme.partner}</p>}
           </div>
         </div>
       </section>
@@ -108,7 +108,7 @@ function EventDetails({ event }: { event: EventInfo }) {
           <p className="label mb-2.5">// sobre</p>
           <h2 className="h-section mb-5">{hasRecap ? 'O que rolou' : 'Sobre o evento'}</h2>
           {(details.about ?? [pt.description]).map((paragraph) => (
-            <p key={paragraph.slice(0, 40)} className="mb-3 whitespace-pre-line text-lg leading-[1.6] text-muted">
+            <p key={paragraph.slice(0, 40)} className="mb-3 whitespace-pre-line text-lg leading-[1.6] text-muted max-md:text-base">
               {paragraph.trim()}
             </p>
           ))}
@@ -117,7 +117,7 @@ function EventDetails({ event }: { event: EventInfo }) {
           <Reveal className="flex-[1_1_320px]">
             <div className="rounded-card p-7" style={{ background: '#F1E7D8', color: '#19181D' }}>
               <p className="font-mono text-xs">// o lugar</p>
-              <h3 className="mt-2 text-2xl font-bold">{pt.location.split(',')[0]}</h3>
+              <h3 className="mt-2 text-2xl max-md:text-xl font-bold">{pt.location.split(',')[0]}</h3>
               <p className="mt-3 leading-[1.6]">{pt.locationDescription}</p>
               <p className="mt-3 font-mono text-sm">{pt.location}</p>
               {event.googleMapsUrl && (
@@ -182,7 +182,7 @@ function EventDetails({ event }: { event: EventInfo }) {
 
 function EventMissing({ failed }: { failed: boolean }) {
   return (
-    <section className="shell flex flex-col items-center pb-24 pt-[160px] text-center">
+    <section className="shell flex flex-col items-center pb-24 pt-[160px] max-md:pt-[120px] text-center">
       <Mascot kind="hoodie" className="w-[200px]" />
       <h1 className="h-display mt-6 text-[clamp(36px,5vw,56px)]">{failed ? 'Não deu pra carregar o evento.' : 'Esse evento não existe.'}</h1>
       <p className="mt-4 text-lg text-muted">{failed ? 'Pode ser a conexão. Tenta de novo daqui a pouco.' : 'Talvez o link esteja errado. Os eventos estão todos aqui:'}</p>

@@ -62,13 +62,13 @@ export function EditionTrail() {
 
   return (
     <ol ref={listRef} className="relative mx-auto flex max-w-[920px] flex-col gap-8">
-      <span aria-hidden="true" className="absolute bottom-10 left-[34px] top-10 w-0 border-l-2 border-dashed border-white/25 md:left-[46px]" />
+      <span aria-hidden="true" className="absolute bottom-10 left-[27px] top-10 w-0 border-l-2 border-dashed border-white/25 md:left-[46px]" />
       {editions.map((edition, i) => (
         <Reveal key={edition.id} delay={i * 100}>
           <li ref={(el) => {
               itemRefs.current[i] = el;
             }} className="relative flex items-start gap-4 md:gap-8">
-            <span aria-hidden="true" className="flex h-[70px] w-[70px] shrink-0 items-center justify-center md:h-[94px] md:w-[94px]">
+            <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center md:h-[94px] md:w-[94px]">
               <span className="h-3.5 w-3.5 rounded-full border-2" style={{ background: edition.bg, borderColor: edition.fg }} />
             </span>
             <EditionCard edition={edition} number={i + 1} active={i === near} />
@@ -85,7 +85,7 @@ function TravellingStar({ edition, y }: { edition: Edition; y: number }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute left-0 top-0 z-[2] flex h-[70px] w-[70px] items-center justify-center rounded-full border-2 transition-[transform,background-color,border-color] duration-300 ease-out md:h-[94px] md:w-[94px]"
+      className="pointer-events-none absolute left-0 top-0 z-[2] flex h-14 w-14 items-center justify-center rounded-full border-2 transition-[transform,background-color,border-color] duration-300 ease-out md:h-[94px] md:w-[94px]"
       style={{
         transform: `translateY(${y}px) translateY(-50%)`,
         background: edition.bg,
@@ -111,7 +111,7 @@ function EditionCard({ edition, number, active }: { edition: Edition; number: nu
           {soon ? 'em breve' : edition.status === 'open' ? 'inscrições abertas' : 'encerrado'}
         </span>
       </div>
-      <h3 className="mt-3 text-[clamp(32px,4vw,48px)] font-bold leading-none tracking-tightest">Fóton {edition.name}</h3>
+      <h3 className="mt-3 text-[clamp(32px,4vw,48px)] max-md:text-[26px] font-bold leading-none tracking-tightest">Fóton {edition.name}</h3>
       <p className="mt-2 italic opacity-80">{edition.idea}</p>
       <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-1 font-mono text-sm">
         <div>
@@ -127,7 +127,7 @@ function EditionCard({ edition, number, active }: { edition: Edition; number: nu
     </>
   );
 
-  const className = 'rounded-card p-6 md:p-8';
+  const className = 'rounded-card p-5 md:p-8';
   const style = { background: edition.bg, color: edition.fg };
 
   // The banner the star is at looks selected: full colour, a little bigger, a little restless.

@@ -39,7 +39,7 @@
     @apply font-bold leading-[0.98] tracking-tightest;
   }
   .h-section {
-    @apply text-[clamp(32px,4.4vw,54px)] font-bold leading-[1.04] tracking-[-0.025em];
+    @apply text-[clamp(32px,4.4vw,54px)] max-md:text-[26px] font-bold leading-[1.04] tracking-[-0.025em];
   }
   .label {
     @apply font-mono text-sm text-red;

@@ -29,8 +29,8 @@ const variants: Record<Variant, string> = {
 
 const sizes: Record<Size, string> = {
   sm: 'min-h-[42px] px-[18px] text-sm',
-  md: 'min-h-[50px] px-6 text-base',
-  big: 'min-h-[62px] pl-6 pr-2 text-lg md:min-h-[74px] md:pl-9 md:pr-3 md:text-[22px]',
+  md: 'min-h-[50px] px-6 text-base max-md:min-h-[46px] max-md:px-5 max-md:text-[15px]',
+  big: 'min-h-[54px] pl-5 pr-1.5 text-base md:min-h-[74px] md:pl-9 md:pr-3 md:text-[22px]',
 };
 
 export function Button({ to, href, variant = 'red', size = 'md', className = '', children, onClick }: Props) {
@@ -66,7 +66,7 @@ export function Button({ to, href, variant = 'red', size = 'md', className = '',
 function ArrowCircle({ inverted }: { inverted: boolean }) {
   return (
     <span
-      className={`inline-flex h-11 w-11 items-center justify-center rounded-full md:h-[52px] md:w-[52px] ${inverted ? 'bg-red' : 'bg-white'}`}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-full md:h-[52px] md:w-[52px] ${inverted ? 'bg-red' : 'bg-white'}`}
     >
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={inverted ? '#fff' : '#FA1629'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M5 12h14M13 6l6 6-6 6" />
