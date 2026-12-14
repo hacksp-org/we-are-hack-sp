@@ -2,7 +2,9 @@ import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { paths } from './lib/paths';
 import { EventPage } from './pages/Event';
+import { FotonPage } from './pages/Foton';
 import { Hackathons } from './pages/Hackathons';
+import { HowItWorks } from './pages/HowItWorks';
 import { Home } from './pages/Home';
 import { Join } from './pages/Join';
 import { LegalRoute } from './pages/LegalRoute';
@@ -22,8 +24,9 @@ export const router = createBrowserRouter([
       { path: paths.home, element: <Home />, handle: { nav: 'home' } },
       { path: paths.hackathons, element: <Hackathons />, handle: { nav: 'hackathons' } },
       { path: paths.event(':slug'), element: <EventPage />, handle: { nav: 'hackathons' } },
-      // Short link used on flyers and posts.
-      { path: paths.foton, element: <EventPage slug="foton-noic" />, handle: { nav: 'evento' } },
+      // The whole series; hacksp.org/foton is printed on the Refratar posters.
+      { path: paths.foton, element: <FotonPage />, handle: { nav: 'evento' } },
+      { path: paths.howItWorks, element: <HowItWorks />, handle: { nav: 'como' } },
       { path: paths.join, element: <Join />, handle: { nav: 'outro' } },
       { path: paths.transparency, element: <Transparency />, handle: { nav: 'transparencia' } },
       { path: paths.conduct, element: <LegalRoute doc="conduct" />, handle: { nav: 'regras' } },

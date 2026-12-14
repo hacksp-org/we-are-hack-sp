@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { tagline } from '../../content/site';
 import { images } from '../../content/images';
-import { contactEmail, links } from '../../lib/links';
+import { links } from '../../lib/links';
 import { paths } from '../../lib/paths';
 import { Button } from '../ui/Button';
+import { CopyEmail } from './CopyEmail';
 
 const linkClass = 'text-[#c9c9c9] hover:text-white';
 
@@ -35,7 +36,7 @@ export function Footer() {
           <div className="grid flex-[2_1_460px] grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-6 text-[15px]">
             <Column title="Site">
               <Link to={paths.hackathons} className={linkClass}>Hackathons</Link>
-              <Link to={paths.foton} className={linkClass}>Fóton</Link>
+              <Link to={paths.event('foton-noic')} className={linkClass}>Fóton Refratar</Link>
               <Link to={paths.transparency} className={linkClass}>Transparência</Link>
               <a href={links.account} className={linkClass}>Minha conta</a>
             </Column>
@@ -46,7 +47,7 @@ export function Footer() {
               <a href={links.hcbTransactions} className={linkClass}>Finanças no HCB</a>
             </Column>
             <Column title="Fala com a gente">
-              <a href={links.contact} className={linkClass}>{contactEmail}</a>
+              <CopyEmail className={linkClass} />
               <a href={links.discord} className={linkClass}>Discord</a>
               <a href={links.github} className={linkClass}>GitHub</a>
               <Link to={paths.volunteer} className={linkClass}>Ser voluntário</Link>

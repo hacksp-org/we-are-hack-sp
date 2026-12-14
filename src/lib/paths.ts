@@ -8,7 +8,7 @@
  */
 export const paths = {
   home: '/',
-  howItWorks: '/#como',
+  howItWorks: '/como-funciona',
   faq: '/#faq',
   hackathons: '/hackathons',
   event: (slug: string) => `/hackathons/${slug}`,

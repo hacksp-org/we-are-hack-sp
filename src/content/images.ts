@@ -20,6 +20,7 @@ import { cdn } from '../lib/cdn';
  *   site/cta/          photos behind the red "Pronto pra decolar?" card
  *   site/projetos/     one image per winning project (see content/projects.ts)
  *   site/mascote/      the capybaras
+ *   site/foton/        the Estrelinha poses of the Fóton page
  *   sponsors/          partner logos (see content/sponsors.ts)
  *   brand/             Hack SP logos
  *
@@ -62,6 +63,17 @@ export const images = {
     plane: '/mascot/capivara-aviao.png', // transparent background
     hoodie: '/mascot/capivara.png', // transparent background
     coding: '/mascot/capivara-programando.png', // drawn on the brand's dark grey
+  },
+
+  /**
+   * The Estrelinha (Fóton's mascot), one pose per edition on the /foton trail.
+   * Served from this repository (public/foton) until uploaded to the CDN
+   * under site/foton/.
+   */
+  estrelinha: {
+    refratar: '/foton/estrelinha-animada.webp',
+    refletir: '/foton/estrelinha-pensando.webp',
+    transmitir: '/foton/estrelinha-espiando.webp',
   },
 
   /** Header and footer logo. */

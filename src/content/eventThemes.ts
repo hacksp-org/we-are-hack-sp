@@ -6,7 +6,7 @@
  * Keyed by the event's `id` in events.json.
  */
 export interface EventTheme {
-  /** Short name for cards ("Fóton", not the full title in events.json). */
+  /** Short name for cards ("Fóton Refratar", not the full title in events.json). */
   title: string;
   /** "com o NOIC" — who it was made with. */
   partner?: string;
@@ -30,7 +30,7 @@ export const defaultTheme: EventTheme = {
 
 export const eventThemes: Record<string, EventTheme> = {
   'foton-noic': {
-    title: 'Fóton',
+    title: 'Fóton Refratar',
     partner: 'com o NOIC',
     bg: '#19181D',
     fg: '#F1E7D8',

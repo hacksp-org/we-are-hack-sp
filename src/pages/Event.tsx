@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Accordion } from '../components/ui/Accordion';
 import { Button } from '../components/ui/Button';
 import { Mascot } from '../components/ui/Mascot';
@@ -6,21 +6,24 @@ import { Photo } from '../components/ui/Photo';
 import { Reveal } from '../components/ui/Reveal';
 import { EdgeShards } from '../components/ui/Shards';
 import { themeFor } from '../content/eventThemes';
+import { editionOf } from '../content/foton';
 import { coverOf, useEvent, type EventInfo } from '../lib/events';
 import { links } from '../lib/links';
 import { paths } from '../lib/paths';
 import { usePageTitle } from '../lib/usePageTitle';
+
+/** One label for every event's own website, so no two events word it differently. */
+const OFFICIAL_SITE = 'Site oficial do evento';
 
 /**
  * One event, entirely from events.json. Every block is optional: an event
  * with only name, date, place and description still gets a full page, and
  * gains sections (FAQ, schedule, photos, map) as the file is filled in.
  *
- * `/hackathons/:slug` uses the URL; `/foton` passes its slug.
+ * Served at `/hackathons/:slug`.
  */
-export function EventPage({ slug: fixedSlug }: { slug?: string }) {
-  const params = useParams();
-  const slug = fixedSlug ?? params.slug ?? '';
+export function EventPage() {
+  const slug = useParams().slug ?? '';
   const { event, loading, failed } = useEvent(slug);
   usePageTitle(event ? themeFor(event.id, event.name).title || event.name : 'Evento');
 
@@ -35,6 +38,9 @@ function EventDetails({ event }: { event: EventInfo }) {
   const details = pt.details ?? {};
   const upcoming = event.status === 'upcoming';
   const photos = event.photos ?? [];
+  const inSeries = editionOf(event.id);
+  // The recap ("o que rolou") only makes sense with photos to show; until then it is just the description.
+  const hasRecap = photos.length > 0;
 
   const facts = [
     { label: 'Quando', value: pt.date },
@@ -52,9 +58,16 @@ function EventDetails({ event }: { event: EventInfo }) {
           <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(0deg, ${theme.bg} 0%, ${theme.bg}f2 30%, ${theme.bg}99 58%, ${theme.bg}26 100%)` }} />
           <EdgeShards className="h-[clamp(60px,10vw,130px)]" />
           <div className="shell relative pb-[clamp(80px,10vw,130px)] pt-[100px]">
-            <span className="inline-block rounded-full border-[1.5px] border-current px-3 py-1.5 font-mono text-[13px]">
-              {upcoming ? 'inscrições abertas' : 'evento encerrado'}
-            </span>
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-block rounded-full border-[1.5px] border-current px-3 py-1.5 font-mono text-[13px]">
+                {upcoming ? 'inscrições abertas' : 'evento encerrado'}
+              </span>
+              {inSeries && (
+                <Link to={paths.foton} className="inline-block rounded-full border-[1.5px] border-current px-3 py-1.5 font-mono text-[13px]">
+                  {inSeries.number === 1 ? '1º hackathon do Fóton' : `Fóton · edição ${inSeries.number}`} →
+                </Link>
+              )}
+            </div>
             <h1 className="mt-[18px] text-[clamp(48px,7vw,96px)] font-bold leading-[0.95] tracking-[-0.035em]" style={{ textShadow: theme.titleShadow }}>
               {event.name.split('|')[0].trim()}
             </h1>
@@ -79,7 +92,7 @@ function EventDetails({ event }: { event: EventInfo }) {
             {!upcoming && <Button to={paths.join}>Quero ir no próximo</Button>}
             {event.websiteUrl && (
               <Button href={event.websiteUrl} variant="outline">
-                Site oficial do evento
+                {OFFICIAL_SITE}
               </Button>
             )}
             {event.videoUrl && (
@@ -94,7 +107,7 @@ function EventDetails({ event }: { event: EventInfo }) {
       <section className="shell flex flex-wrap gap-10 pt-20">
         <Reveal className="min-w-0 flex-[1_1_420px]">
           <p className="label mb-2.5">// sobre</p>
-          <h2 className="h-section mb-5">O que rolou</h2>
+          <h2 className="h-section mb-5">{hasRecap ? 'O que rolou' : 'Sobre o evento'}</h2>
           {(details.about ?? [pt.description]).map((paragraph) => (
             <p key={paragraph.slice(0, 40)} className="mb-3 whitespace-pre-line text-lg leading-[1.6] text-muted">
               {paragraph.trim()}

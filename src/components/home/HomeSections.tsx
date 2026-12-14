@@ -1,17 +1,18 @@
-import { faq, steps } from '../../content/site';
+import { faq } from '../../content/site';
 import { images } from '../../content/images';
 import { useEvents } from '../../lib/events';
 import { links } from '../../lib/links';
 import { paths } from '../../lib/paths';
 import { EventCard } from '../events/EventCard';
+import { StepCards } from './StepCards';
 import { Accordion } from '../ui/Accordion';
 import { Button, TextLink } from '../ui/Button';
 import { Mascot } from '../ui/Mascot';
 import { Photo, PhotoStrip } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHead } from '../ui/SectionHead';
-import { BaseShards, PanelShards } from '../ui/Shards';
 import { CodeSnippet } from '../ui/Typing';
+import { BaseShards, PanelShards } from '../ui/Shards';
 import { Link } from 'react-router-dom';
 
 /** Up to three events: upcoming first, then the most recent past ones. From events.json. */
@@ -59,20 +60,11 @@ export function HowItWorks() {
       </svg>
       <div className="shell relative pb-[170px] pt-[140px]">
         <SectionHead label="primeira vez?" labelClassName="text-white" title="Nunca foi num hackathon? Funciona assim:" />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-[18px]">
-          {steps.map((step, i) => {
-            const last = i === steps.length - 1;
-            return (
-              <Reveal key={step.title} delay={i * 80}>
-                <div className={`h-full rounded-3xl p-7 text-center ${last ? 'bg-white text-ink' : 'bg-ink'}`}>
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-red font-mono font-bold text-white">{i + 1}</span>
-                  <h3 className="mb-1.5 mt-[18px] text-[21px] font-bold">{step.title}</h3>
-                  <p className={`text-base leading-normal ${last ? 'text-[#333]' : 'text-muted'}`}>{step.body}</p>
-                  {step.snippet && <CodeSnippet code={step.snippet} className="mt-4" />}
-                </div>
-              </Reveal>
-            );
-          })}
+        <StepCards />
+        <div className="mt-9 text-center">
+          <Button to={paths.howItWorks} variant="dark">
+            Ver como funciona em detalhe
+          </Button>
         </div>
       </div>
     </section>
