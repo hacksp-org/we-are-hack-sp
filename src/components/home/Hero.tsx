@@ -6,9 +6,9 @@ import { EdgeShards } from '../ui/Shards';
 import { TypedTitle, type TitlePart } from '../ui/Typing';
 
 const title: TitlePart[] = [
-  { text: 'Um fim de semana pra construir ' },
-  { text: 'qualquer coisa', accent: true },
-  { text: ' com a galera.' },
+  { text: 'Onde jovens tiram ' },
+  { text: 'ideias do papel', accent: true },
+  { text: '.' },
 ];
 
 /**

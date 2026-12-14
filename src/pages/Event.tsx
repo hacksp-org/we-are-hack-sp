@@ -46,7 +46,6 @@ function EventDetails({ event }: { event: EventInfo }) {
     { label: 'Quando', value: pt.date },
     { label: 'Onde', value: pt.location },
     { label: 'Para quem', value: details.audience ?? 'Estudantes do Ensino Médio, de 14 a 18 anos' },
-    { label: 'Quanto custa', value: 'Nada. É de graça.' },
   ];
 
   return (

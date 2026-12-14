@@ -13,7 +13,7 @@ import { images } from '../../content/images';
  * so the plane does not sit on the partners strip.
  */
 const PATH =
-  'M 860 85 C 860 130, 140 110, 140 170 C 140 230, 860 220, 860 300 C 860 380, 140 370, 140 450 C 140 530, 860 520, 860 600 C 860 680, 160 670, 160 760 C 160 860, 380 900, 520 930 L 760 935';
+  'M 860 45 C 860 110, 140 90, 140 160 C 140 230, 860 220, 860 300 C 860 380, 140 370, 140 450 C 140 530, 860 520, 860 600 C 860 680, 160 670, 160 760 C 160 860, 380 900, 520 930 L 760 935';
 
 export function PlaneTrack({ children }: { children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
