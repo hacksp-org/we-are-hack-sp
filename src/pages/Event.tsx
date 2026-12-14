@@ -217,15 +217,34 @@ function EventHero({ event }: { event: EventInfo }) {
 
         <p className="m-0 max-w-[62ch] text-[18px] leading-[1.7] text-[#dcdcdc]">{copy.description}</p>
 
+        {!upcoming && (
+          <p className="m-0 max-w-[62ch] border-l-2 border-[#ff5c5c] pl-4 text-[16px] leading-[1.7] text-white">
+            {t('event.endedBody')}
+            {event.websiteUrl && <> {t('event.endedSiteBody')}</>}
+          </p>
+        )}
+
         <div className="mt-3 flex flex-wrap gap-3">
           {upcoming && event.registrationUrl && (
             <a href={event.registrationUrl} className="btn btn-primary px-7 py-3.5">
               {t('event.registerCta')}
             </a>
           )}
-          {event.websiteUrl && (
-            <ExternalButton href={event.websiteUrl}>{t('hackathons.site')}</ExternalButton>
-          )}
+          {event.websiteUrl &&
+            (upcoming ? (
+              <ExternalButton href={event.websiteUrl}>{t('hackathons.site')}</ExternalButton>
+            ) : (
+              // Encerrado, o site oficial vira o caminho principal: é onde estão
+              // projetos e resultados.
+              <a
+                href={event.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary px-7 py-3.5"
+              >
+                {t('hackathons.site')}
+              </a>
+            ))}
           {event.videoUrl && (
             <ExternalButton href={event.videoUrl}>{t('hackathons.video')}</ExternalButton>
           )}

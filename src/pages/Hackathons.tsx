@@ -93,6 +93,9 @@ function EventBlock({ event, highlight = false }: { event: EventInfo; highlight?
   const { t, language } = useLanguage();
   const copy = event.translations[language] ?? event.translations.pt;
   const cover = event.bannerUrl ?? event.photos[0];
+  // Inscrição só em evento que ainda vai acontecer: um encerrado que manteve o
+  // `registrationUrl` no events.json não pode continuar dizendo "Quero participar".
+  const upcoming = event.status === 'upcoming';
 
   return (
     <article
@@ -106,6 +109,11 @@ function EventBlock({ event, highlight = false }: { event: EventInfo; highlight?
 
       <div className="flex flex-col gap-5 px-7 py-8">
         <div>
+          {!upcoming && (
+            <span className="mb-3 inline-block border border-line bg-surface-alt px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-ink-muted">
+              {t('hackathons.ended')}
+            </span>
+          )}
           <h3 className="m-0 font-display text-[26px] font-bold">
             <Link to={`/hackathons/${event.id}`} className="hover:text-primary">
               {event.name}
@@ -135,13 +143,15 @@ function EventBlock({ event, highlight = false }: { event: EventInfo; highlight?
           >
             {t('hackathons.details')}
           </Link>
-          {event.registrationUrl && (
+          {upcoming && event.registrationUrl && (
             <ExternalLink href={event.registrationUrl} primary>
               {t('hackathons.registerCta')}
             </ExternalLink>
           )}
           {event.websiteUrl && (
-            <ExternalLink href={event.websiteUrl}>{t('hackathons.site')}</ExternalLink>
+            <ExternalLink href={event.websiteUrl} primary={!upcoming}>
+              {t('hackathons.site')}
+            </ExternalLink>
           )}
           {event.videoUrl && (
             <ExternalLink href={event.videoUrl}>{t('hackathons.video')}</ExternalLink>
