@@ -1,220 +1,107 @@
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useHackathons } from '../hooks/useHackathons';
-import type { EventInfo } from '../constants/events';
+import { PageHead } from '../components/layout/PageHead';
+import { Button } from '../components/ui/Button';
+import { Mascot } from '../components/ui/Mascot';
+import { Photo } from '../components/ui/Photo';
+import { Reveal } from '../components/ui/Reveal';
+import { CornerShard } from '../components/ui/Shards';
+import { themeFor } from '../content/eventThemes';
+import { coverOf, useEvents, type EventInfo } from '../lib/events';
+import { paths } from '../lib/paths';
+import { usePageTitle } from '../lib/usePageTitle';
 
-/**
- * Página dos hackathons: o que ainda vai acontecer e o que já aconteceu.
- *
- * O redesign tinha reduzido os eventos a uma faixa de cartões na home, que não
- * cabia estatística, foto nem link. Aqui eles voltam inteiros — é o histórico
- * que mostra que a coisa acontece de verdade, e é o que alguém procura antes de
- * decidir se inscrever.
- */
+/** Every event in events.json: what is coming, then what already happened. */
 export function Hackathons() {
-  const { t } = useLanguage();
-  const { upcoming, past, loading, failed } = useHackathons();
+  usePageTitle('Hackathons');
+  const { upcoming, past, loading, failed } = useEvents();
 
   return (
-    <div className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-shell px-7 py-[72px]">
-        <header className="mb-14 border-b border-line pb-10">
-          <h1 className="m-0 font-display text-[40px] font-bold leading-tight sm:text-[52px]">
-            {t('hackathons.title')}
-          </h1>
-          <p className="m-0 mt-4 max-w-[52ch] text-[17px] leading-[1.75] text-ink-soft">
-            {t('hackathons.lead')}
-          </p>
-        </header>
+    <>
+      <PageHead label="hackathons" title="Tudo o que o Hack SP já fez, e o que vem por aí." />
 
-        {loading && <p className="m-0 text-base text-ink-muted">{t('hackathons.loading')}</p>}
-
-        {failed && (
-          <p className="m-0 border border-line bg-surface-alt px-6 py-5 text-base text-ink-soft">
-            {t('hackathons.failed')}
-          </p>
+      <section className="shell pb-14">
+        <h2 className="mb-4 text-2xl font-bold">Próximos</h2>
+        {upcoming.length ? (
+          <div className="flex flex-col gap-[18px]">
+            {upcoming.map((event) => (
+              <EventRow key={event.id} event={event} />
+            ))}
+          </div>
+        ) : (
+          !loading && (
+            <div className="flex flex-wrap items-center gap-6 rounded-card border-2 border-dashed border-white/30 p-7">
+              <Mascot kind="hoodie" className="w-[150px]" />
+              <div className="min-w-[240px] flex-1">
+                <h3 className="text-[22px] font-bold">O próximo hackathon ainda tá sendo preparado.</h3>
+                <p className="mt-2 text-muted">Cria sua conta agora: quando abrir, você fica sabendo primeiro, por e-mail.</p>
+              </div>
+              <Button to={paths.join}>Quero participar</Button>
+            </div>
+          )
         )}
+      </section>
 
-        {!loading && !failed && (
-          <div className="flex flex-col gap-20">
-            <section>
-              <SectionTitle>{t('hackathons.upcomingTitle')}</SectionTitle>
+      <section className="shell pb-24">
+        <h2 className="mb-4 text-2xl font-bold">Já aconteceram</h2>
+        {loading && <div className="h-80 animate-pulse rounded-[28px] bg-card" />}
+        {failed && <p className="text-faint">Não deu pra carregar os eventos agora. Tenta de novo daqui a pouco.</p>}
+        <div className="flex flex-col gap-[18px]">
+          {past.map((event) => (
+            <EventRow key={event.id} event={event} />
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
 
-              {upcoming.length > 0 ? (
-                <div className="flex flex-col gap-8">
-                  {upcoming.map((event) => (
-                    <EventBlock key={event.id} event={event} highlight />
-                  ))}
-                </div>
-              ) : (
-                <div className="border border-line bg-surface-alt px-7 py-9">
-                  <h3 className="m-0 font-display text-xl font-bold">
-                    {t('hackathons.noneUpcomingTitle')}
-                  </h3>
-                  <p className="m-0 mt-3 max-w-[54ch] text-[16px] leading-[1.7] text-ink-soft">
-                    {t('hackathons.noneUpcomingBody')}
-                  </p>
-                  <Link
-                    to="/join"
-                    className="mt-6 inline-block bg-primary px-6 py-3 text-[15px] font-bold text-white"
-                  >
-                    {t('hackathons.registerCta')}
-                  </Link>
-                </div>
-              )}
-            </section>
-
-            {past.length > 0 && (
-              <section>
-                <SectionTitle>{t('hackathons.pastTitle')}</SectionTitle>
-                <div className="flex flex-col gap-14">
-                  {past.map((event) => (
-                    <EventBlock key={event.id} event={event} />
-                  ))}
-                </div>
-              </section>
+function EventRow({ event }: { event: EventInfo }) {
+  const theme = themeFor(event.id, event.name);
+  const pt = event.translations.pt;
+  return (
+    <Reveal>
+      <article className="relative flex flex-wrap overflow-hidden rounded-[28px]" style={{ background: theme.bg, color: theme.fg }}>
+        <CornerShard className="z-[1] h-[90px] w-[26%]" fill={theme.shard} />
+        <div className="relative min-h-[320px] flex-[1_1_420px]">
+          <Photo src={coverOf(event)} tone={theme.bg} alt={`Foto do ${theme.title || event.name}`} />
+        </div>
+        <div className="flex flex-[1_1_460px] flex-col gap-3.5 p-7 md:p-9">
+          <span className="font-mono text-[13px]">
+            {pt.date} · {pt.location.split(' - ')[0]}
+          </span>
+          <h3 className="text-[clamp(40px,4.6vw,64px)] font-bold leading-none tracking-tightest" style={{ textShadow: theme.titleShadow }}>
+            {theme.title || event.name}
+          </h3>
+          {theme.partner && <p className="font-bold">{theme.partner}</p>}
+          <p className="whitespace-pre-line leading-[1.6] opacity-90">{pt.description.trim()}</p>
+          {event.stats && (
+            <dl className="flex flex-wrap gap-6 font-mono text-sm">
+              <Stat label="participantes" value={event.stats.participants} />
+              <Stat label="projetos" value={event.stats.projects} />
+              <Stat label="duração" value={event.stats.duration} />
+            </dl>
+          )}
+          <div className="mt-auto flex flex-wrap gap-2.5 pt-2">
+            <Link to={paths.event(event.id)} className="inline-flex min-h-[46px] items-center rounded-full bg-white px-5 font-bold text-ink">
+              Ver detalhes →
+            </Link>
+            {event.videoUrl && (
+              <a href={event.videoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center rounded-full border border-current px-5 font-bold">
+                ▶ Ver o vídeo
+              </a>
             )}
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      </article>
+    </Reveal>
   );
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="m-0 mb-8 border-b border-line pb-4 font-display text-[28px] font-bold">
-      {children}
-    </h2>
-  );
-}
-
-function EventBlock({ event, highlight = false }: { event: EventInfo; highlight?: boolean }) {
-  const { t, language } = useLanguage();
-  const copy = event.translations[language] ?? event.translations.pt;
-  const cover = event.bannerUrl ?? event.photos[0];
-  // Inscrição só em evento que ainda vai acontecer: um encerrado que manteve o
-  // `registrationUrl` no events.json não pode continuar dizendo "Quero participar".
-  const upcoming = event.status === 'upcoming';
-
-  return (
-    <article
-      className={`border bg-surface ${highlight ? 'border-primary' : 'border-line'}`}
-    >
-      {cover && (
-        <div className="aspect-[5/2] overflow-hidden bg-[#eaeaea] sm:aspect-[2410/612]">
-          <img src={cover} alt={event.name} className="block h-full w-full object-cover" />
-        </div>
-      )}
-
-      <div className="flex flex-col gap-5 px-7 py-8">
-        <div>
-          {!upcoming && (
-            <span className="mb-3 inline-block border border-line bg-surface-alt px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-              {t('hackathons.ended')}
-            </span>
-          )}
-          <h3 className="m-0 font-display text-[26px] font-bold">
-            <Link to={`/hackathons/${event.id}`} className="hover:text-primary">
-              {event.name}
-            </Link>
-          </h3>
-          <p className="m-0 mt-2 text-[15px] text-ink-muted">
-            {[copy.date, copy.location].filter(Boolean).join(' · ')}
-          </p>
-        </div>
-
-        <p className="m-0 max-w-[68ch] text-[16px] leading-[1.75] text-ink-soft">
-          {copy.description}
-        </p>
-
-        {event.stats && (
-          <dl className="m-0 flex flex-wrap gap-x-12 gap-y-4 border-t border-line pt-5">
-            <Stat value={event.stats.participants} label={t('hackathons.statParticipants')} />
-            <Stat value={event.stats.projects} label={t('hackathons.statProjects')} />
-            <Stat value={event.stats.duration} label={t('hackathons.statDuration')} />
-          </dl>
-        )}
-
-        <div className="flex flex-wrap gap-3">
-          <Link
-            to={`/hackathons/${event.id}`}
-            className="border border-line px-5 py-2.5 text-[15px] font-bold text-ink hover:border-primary"
-          >
-            {t('hackathons.details')}
-          </Link>
-          {upcoming && event.registrationUrl && (
-            <ExternalLink href={event.registrationUrl} primary>
-              {t('hackathons.registerCta')}
-            </ExternalLink>
-          )}
-          {event.websiteUrl && (
-            <ExternalLink href={event.websiteUrl} primary={!upcoming}>
-              {t('hackathons.site')}
-            </ExternalLink>
-          )}
-          {event.videoUrl && (
-            <ExternalLink href={event.videoUrl}>{t('hackathons.video')}</ExternalLink>
-          )}
-          {event.googleMapsUrl && (
-            <ExternalLink href={event.googleMapsUrl}>{t('hackathons.map')}</ExternalLink>
-          )}
-        </div>
-
-        {event.photos.length > 1 && (
-          <div className="border-t border-line pt-5">
-            <p className="m-0 mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-faint">
-              {t('hackathons.photosOf')} {event.name}
-            </p>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
-              {event.photos.map((photo, index) => (
-                <img
-                  key={photo}
-                  src={photo}
-                  alt={`${event.name} ${index + 1}`}
-                  loading="lazy"
-                  className="block h-[110px] w-full bg-[#eaeaea] object-cover"
-                />
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </article>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="sr-only">{label}</dt>
-      <dd className="m-0">
-        <span className="font-display text-[26px] font-bold text-primary">{value}</span>{' '}
-        <span className="text-[14px] text-ink-muted">{label}</span>
-      </dd>
+      <dt className="opacity-75">{label}</dt>
+      <dd className="text-2xl font-bold">{value}</dd>
     </div>
-  );
-}
-
-function ExternalLink({
-  href,
-  primary = false,
-  children,
-}: {
-  href: string;
-  primary?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`px-5 py-2.5 text-[15px] font-bold ${
-        primary ? 'bg-primary text-white' : 'border border-line text-ink hover:border-primary'
-      }`}
-    >
-      {children}
-    </a>
   );
 }

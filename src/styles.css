@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Only what Tailwind classes cannot say well lives here: keyframes, the
+ * typing caret, the reveal-on-scroll states and the legal-document prose.
+ * Everything else is a utility class on the component.
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink font-sans text-white;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid theme('colors.red.DEFAULT');
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Page column: 1240 wide with side padding that tightens on phones. */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 md:px-7;
+  }
+  .h-display {
+    @apply font-bold leading-[0.98] tracking-tightest;
+  }
+  .h-section {
+    @apply text-[clamp(32px,4.4vw,54px)] font-bold leading-[1.04] tracking-[-0.025em];
+  }
+  .label {
+    @apply font-mono text-sm text-red;
+  }
+}
+
+/* ---------- reveal on scroll (see components/ui/Reveal.tsx) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- typing (TypedTitle, CodeSnippet) ---------- */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.typed-char {
+  opacity: 0;
+}
+.typed-char.is-on {
+  opacity: 1;
+}
+.typed-char.is-cursor {
+  position: relative;
+}
+.typed-char.is-cursor::after {
+  content: '';
+  position: absolute;
+  right: -0.09em;
+  top: 0.08em;
+  width: 0.07em;
+  height: 0.86em;
+  background: theme('colors.red.DEFAULT');
+  animation: blink 1s steps(1) infinite;
+}
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  background: theme('colors.red.DEFAULT');
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* ---------- header entrance ---------- */
+@keyframes drop-in {
+  from {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+}
+.drop-in {
+  animation: drop-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .typed-char {
+    opacity: 1;
+  }
+  .typed-char.is-cursor::after,
+  .caret::after {
+    animation: none;
+  }
+  .marquee,
+  .drop-in {
+    animation: none;
+  }
+}
+
+/* ---------- legal documents (pages/Legal.tsx renders Markdown here) ---------- */
+.doc h2,
+.doc h3 {
+  @apply mb-3.5 mt-11 text-2xl font-bold tracking-[-0.01em];
+}
+.doc p,
+.doc li {
+  @apply text-[17px] leading-[1.7] text-[#d6d6d6];
+}
+.doc p {
+  @apply mb-3;
+}
+.doc ul,
+.doc ol {
+  @apply mb-3 flex flex-col gap-2 pl-[22px];
+}
+.doc ul {
+  @apply list-disc;
+}
+.doc ol {
+  @apply list-decimal;
+}
+.doc strong {
+  @apply text-white;
+}
+.doc a {
+  @apply text-white underline decoration-red underline-offset-4 hover:text-red-soft;
+}
+.doc code {
+  @apply rounded-md bg-[#242424] px-1.5 py-0.5 font-mono text-[15px];
+}
+.doc hr {
+  @apply hidden;
+}
+/* The "Resumo" quote at the top of each document becomes the summary box. */
+.doc blockquote {
+  @apply mt-8 rounded-[20px] border border-white/30 px-[26px] py-6;
+}
+.doc blockquote p {
+  @apply mb-2.5 last:mb-0;
+}
+.doc blockquote p:first-child strong:first-child {
+  @apply block font-mono text-xs uppercase text-red;
+}

@@ -1,36 +1,29 @@
 /**
- * Lista de municípios de uma UF, direto do IBGE.
- *
- * A lista muda por lei — municípios são criados, fundidos e renomeados — então
- * ela é buscada em vez de embutida: uma cópia no bundle envelheceria em silêncio,
- * e são 5.570 nomes que ninguém quer carregar de uma vez.
- *
- * O cache é por UF e vive enquanto a aba estiver aberta: quem troca de estado e
- * volta não paga a viagem de novo.
+ * Cities of a Brazilian state, straight from IBGE. Fetched instead of bundled:
+ * the list changes by law and has 5,570 names. Cached per state for the tab.
  */
 const ENDPOINT = 'https://servicodados.ibge.gov.br/api/v1/localidades/estados';
-
 const cache = new Map<string, string[]>();
-
-interface IbgeMunicipality {
-  nome: string;
-}
 
 export async function fetchCities(uf: string, signal?: AbortSignal): Promise<string[]> {
   const key = uf.toUpperCase();
-  const cached = cache.get(key);
-  if (cached) return cached;
-
+  const hit = cache.get(key);
+  if (hit) return hit;
   const response = await fetch(`${ENDPOINT}/${key}/municipios`, { signal });
-  if (!response.ok) {
-    throw new Error(`IBGE respondeu ${response.status}`);
-  }
-
-  const data = (await response.json()) as IbgeMunicipality[];
-  const names = data
+  if (!response.ok) throw new Error(`IBGE: HTTP ${response.status}`);
+  const names = ((await response.json()) as { nome: string }[])
     .map((item) => item.nome)
     .sort((a, b) => a.localeCompare(b, 'pt-BR'));
-
   cache.set(key, names);
   return names;
 }
+
+export const STATES: { uf: string; name: string }[] = [
+  ['AC', 'Acre'], ['AL', 'Alagoas'], ['AP', 'Amapá'], ['AM', 'Amazonas'], ['BA', 'Bahia'],
+  ['CE', 'Ceará'], ['DF', 'Distrito Federal'], ['ES', 'Espírito Santo'], ['GO', 'Goiás'],
+  ['MA', 'Maranhão'], ['MT', 'Mato Grosso'], ['MS', 'Mato Grosso do Sul'], ['MG', 'Minas Gerais'],
+  ['PA', 'Pará'], ['PB', 'Paraíba'], ['PR', 'Paraná'], ['PE', 'Pernambuco'], ['PI', 'Piauí'],
+  ['RJ', 'Rio de Janeiro'], ['RN', 'Rio Grande do Norte'], ['RS', 'Rio Grande do Sul'],
+  ['RO', 'Rondônia'], ['RR', 'Roraima'], ['SC', 'Santa Catarina'], ['SP', 'São Paulo'],
+  ['SE', 'Sergipe'], ['TO', 'Tocantins'],
+].map(([uf, name]) => ({ uf, name }));

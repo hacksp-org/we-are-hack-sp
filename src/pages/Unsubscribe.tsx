@@ -1,57 +1,43 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../contexts/LanguageContext';
-import { apiUrl, configUrl } from '../config/config';
-import { brand } from '../constants/cdn';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Button } from '../components/ui/Button';
+import { Mascot } from '../components/ui/Mascot';
+import { newsletterStatus, resubscribe, unsubscribe } from '../lib/api';
+import { contactEmail } from '../lib/links';
+import { paths } from '../lib/paths';
+import { usePageTitle } from '../lib/usePageTitle';
 
+/**
+ * Opened from the "sair da lista" link in campaign e-mails (`?id=&sig=`).
+ *
+ * It reads the state first and only changes it on a click: mail scanners and
+ * link previews open every link in an inbox, so unsubscribing on load would
+ * remove people who never clicked.
+ */
 type State =
   | { kind: 'loading' }
   | { kind: 'invalid' }
-  | { kind: 'ready'; optedIn: boolean; email: string | null }
-  | { kind: 'failed' };
+  | { kind: 'failed' }
+  | { kind: 'ready'; optedIn: boolean; email: string | null };
 
-/**
- * A página que o link "sair da lista" das campanhas abre.
- *
- * Ela lê o estado antes de mexer em qualquer coisa e só descadastra num POST
- * disparado por clique. Descadastrar ao abrir seria mais curto, mas antivírus
- * corporativo e pré-carregamento de link abrem tudo que chega por e-mail — e
- * quem nunca clicou acabaria fora da lista.
- */
 export function Unsubscribe() {
-  const { t } = useLanguage();
-  const [state, setState] = useState<State>({ kind: 'loading' });
-  const [busy, setBusy] = useState(false);
-
+  usePageTitle('Lista de e-mails');
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
   const sig = params.get('sig');
+  const [state, setState] = useState<State>(() => (id && sig ? { kind: 'loading' } : { kind: 'invalid' }));
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!id || !sig) {
-      setState({ kind: 'invalid' });
-      return;
-    }
-
+    if (!id || !sig) return;
     let active = true;
-    fetch(apiUrl.newsletter(id, sig))
-      .then(async (response) => {
+    newsletterStatus(id, sig)
+      .then((res) => {
         if (!active) return;
-        if (response.status === 400 || response.status === 404) {
-          setState({ kind: 'invalid' });
-          return;
-        }
-        if (!response.ok) {
-          setState({ kind: 'failed' });
-          return;
-        }
-        const body = await response.json();
-        setState({ kind: 'ready', optedIn: body.newsletter_opt_in, email: body.email ?? null });
+        if (res.status === 400 || res.status === 404) setState({ kind: 'invalid' });
+        else if (!res.ok || !res.data) setState({ kind: 'failed' });
+        else setState({ kind: 'ready', optedIn: res.data.newsletter_opt_in, email: res.data.email ?? null });
       })
-      .catch(() => {
-        if (active) setState({ kind: 'failed' });
-      });
-
+      .catch(() => active && setState({ kind: 'failed' }));
     return () => {
       active = false;
     };
@@ -61,14 +47,9 @@ export function Unsubscribe() {
     if (!id || !sig) return;
     setBusy(true);
     try {
-      const url = optIn ? apiUrl.newsletterResubscribe(id, sig) : apiUrl.newsletter(id, sig);
-      const response = await fetch(url, { method: 'POST' });
-      if (!response.ok) {
-        setState({ kind: 'failed' });
-        return;
-      }
-      const body = await response.json();
-      setState({ kind: 'ready', optedIn: body.newsletter_opt_in, email: body.email ?? null });
+      const res = await (optIn ? resubscribe(id, sig) : unsubscribe(id, sig));
+      if (!res.ok || !res.data) setState({ kind: 'failed' });
+      else setState({ kind: 'ready', optedIn: res.data.newsletter_opt_in, email: res.data.email ?? null });
     } catch {
       setState({ kind: 'failed' });
     } finally {
@@ -77,80 +58,54 @@ export function Unsubscribe() {
   };
 
   return (
-    <section className="bg-surface-alt">
-      <div className="mx-auto max-w-[680px] px-7 pb-24 pt-[72px]">
-        <div className="mb-5 flex items-center gap-3">
-          <img src={brand.markRed} alt="" className="block h-[22px] w-auto" />
-          <p className="eyebrow m-0 text-primary">{t('unsubscribe.eyebrow')}</p>
-        </div>
+    <section className="mx-auto max-w-[640px] px-7 pb-[110px] pt-[150px] text-center">
+      <Mascot kind="hoodie" className="mx-auto mb-5 w-[200px]" />
+      <p className="label mb-3">// lista de e-mails</p>
 
-        {state.kind === 'loading' && (
-          <p className="m-0 text-[17px] text-ink-muted">{t('unsubscribe.loading')}</p>
-        )}
+      {state.kind === 'loading' && <p className="text-lg text-muted">Carregando…</p>}
 
-        {state.kind === 'invalid' && (
-          <Panel
-            title={t('unsubscribe.invalidTitle')}
-            body={t('unsubscribe.invalidBody', { email: configUrl.contactEmail })}
-          />
-        )}
+      {state.kind === 'invalid' && (
+        <Message title="Esse link não funciona" body={`Ele pode estar incompleto. Abre de novo pelo e-mail, ou escreve pra ${contactEmail} que a gente tira você da lista.`}>
+          <Button to={paths.home} variant="outline">← Voltar para o site</Button>
+        </Message>
+      )}
 
-        {state.kind === 'failed' && (
-          <Panel title={t('unsubscribe.failedTitle')} body={t('unsubscribe.failedBody')} />
-        )}
+      {state.kind === 'failed' && (
+        <Message title="Algo deu errado" body={`Não conseguimos falar com o servidor agora. Tenta de novo em instantes, ou escreve pra ${contactEmail}.`}>
+          <Button to={paths.home} variant="outline">← Voltar para o site</Button>
+        </Message>
+      )}
 
-        {state.kind === 'ready' && (
-          <Panel
-            title={state.optedIn ? t('unsubscribe.confirmTitle') : t('unsubscribe.doneTitle')}
-            body={state.optedIn ? t('unsubscribe.confirmBody') : t('unsubscribe.doneBody')}
-            email={state.email}
-          >
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => change(!state.optedIn)}
-              className={
-                state.optedIn
-                  ? 'btn btn-primary disabled:opacity-50'
-                  : 'btn btn-outline disabled:opacity-50'
-              }
-            >
-              {state.optedIn ? t('unsubscribe.confirmCta') : t('unsubscribe.undoCta')}
-            </button>
-          </Panel>
-        )}
+      {state.kind === 'ready' && state.optedIn && (
+        <Message
+          title="Quer parar de receber nossos e-mails?"
+          body={`${state.email ? `${state.email} deixa` : 'Você deixa'} de receber as novidades do Hack SP. Sua conta continua intacta: nada de eventos, crachás ou certificados se perde.`}
+        >
+          <button type="button" disabled={busy} onClick={() => change(false)} className="inline-flex min-h-[52px] items-center rounded-full bg-red px-[26px] font-bold disabled:opacity-60">
+            {busy ? 'Saindo…' : 'Sim, quero sair da lista'}
+          </button>
+          <Button to={paths.home} variant="outline">← Voltar para o site</Button>
+        </Message>
+      )}
 
-        <Link to="/" className="mt-8 inline-block text-[15px] font-bold text-primary-ink">
-          {t('unsubscribe.backHome')}
-        </Link>
-      </div>
+      {state.kind === 'ready' && !state.optedIn && (
+        <Message title="Pronto, você saiu da lista" body="Não vamos mais te mandar novidades. Se foi sem querer, dá pra voltar agora mesmo.">
+          <button type="button" disabled={busy} onClick={() => change(true)} className="inline-flex min-h-[52px] items-center rounded-full bg-red px-[26px] font-bold disabled:opacity-60">
+            {busy ? 'Voltando…' : 'Voltar a receber'}
+          </button>
+          <Button to={paths.home} variant="outline">← Voltar para o site</Button>
+        </Message>
+      )}
     </section>
   );
 }
 
-function Panel({
-  title,
-  body,
-  email,
-  children,
-}: {
-  title: string;
-  body: string;
-  email?: string | null;
-  children?: React.ReactNode;
-}) {
+function Message({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface px-8 py-9">
-      <h1 className="m-0 mb-4 font-display text-[28px] font-extrabold leading-[1.2] md:text-[34px]">
-        {title}
-      </h1>
-      <p className="m-0 text-[17px] leading-[1.75] text-ink-soft">{body}</p>
-      {email && (
-        <p className="m-0 mt-4 rounded-[10px] bg-surface-alt px-4 py-3 text-[15px] font-semibold">
-          {email}
-        </p>
-      )}
-      {children && <div className="mt-7">{children}</div>}
-    </div>
+    <>
+      <h1 className="text-[40px] font-bold leading-[1.08] tracking-[-0.02em]">{title}</h1>
+      <p className="mt-4 text-lg leading-[1.55] text-muted">{body}</p>
+      <div className="mt-7 flex flex-wrap justify-center gap-3">{children}</div>
+    </>
   );
 }
