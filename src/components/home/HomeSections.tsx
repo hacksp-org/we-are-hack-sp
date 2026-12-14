@@ -84,8 +84,12 @@ export function Community() {
     <section id="comunidade" className="shell relative z-[1] pb-16 pt-24">
       <Reveal>
         <div className="relative overflow-hidden rounded-panel border border-line bg-card text-center">
-          <Photo src={images.community} tone="#1d1d1d" />
-          <div aria-hidden="true" className="absolute inset-0 bg-ink/70" />
+          {images.community && (
+            <>
+              <Photo src={images.community} tone="#1d1d1d" />
+              <div aria-hidden="true" className="absolute inset-0 bg-ink/70" />
+            </>
+          )}
           <BaseShards />
           <div className="relative flex flex-col items-center px-6 pb-[clamp(90px,9vw,130px)] pt-[clamp(36px,5vw,64px)]">
             <Mascot kind="coding" className="w-[180px]" alt="Capivara do Hack SP programando no notebook" />

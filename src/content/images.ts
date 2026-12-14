@@ -7,7 +7,8 @@ import { cdn } from '../lib/cdn';
  *   1. Upload the file to the CDN bucket (cdn.hacksp.org, Cloudflare R2)
  *      under the folder listed next to its slot below.
  *   2. Write its path here with cdn('...'). Nothing else changes: every slot
- *      already has its place in the layout and shows a dark block while empty.
+ *      already has its place in the layout. An empty slot draws nothing, so
+ *      the site never shows a placeholder for a photo or video that is missing.
  *   3. Check it: `node .claude/skills/site-check/scripts/check-site.mjs
  *      --site <this repo> --online` opens every cdn('...') below and fails on
  *      a missing file.
@@ -67,5 +68,5 @@ export const images = {
   logoWhite: cdn('brand/logos/logo-horizontal-white-red.png'),
 };
 
-/** Not an image, but it sits next to the hero media: the "ver o vídeo completo" chip. */
+/** Link of the "ver o vídeo completo" chip, shown only when `hero.video` is set. */
 export const fullVideo = 'https://youtu.be/cVLTBsyJduM';

@@ -62,9 +62,11 @@ function EventRow({ event }: { event: EventInfo }) {
     <Reveal>
       <article className="relative flex flex-wrap overflow-hidden rounded-[28px]" style={{ background: theme.bg, color: theme.fg }}>
         <CornerShard className="z-[1] h-[90px] w-[26%]" fill={theme.shard} />
-        <div className="relative min-h-[320px] flex-[1_1_420px]">
-          <Photo src={coverOf(event)} tone={theme.bg} alt={`Foto do ${theme.title || event.name}`} />
-        </div>
+        {coverOf(event) && (
+          <div className="relative min-h-[320px] flex-[1_1_420px]">
+            <Photo src={coverOf(event)} tone={theme.bg} alt={`Foto do ${theme.title || event.name}`} />
+          </div>
+        )}
         <div className="flex flex-[1_1_460px] flex-col gap-3.5 p-7 md:p-9">
           <span className="font-mono text-[13px]">
             {pt.date} · {pt.location.split(' - ')[0]}

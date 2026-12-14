@@ -1,7 +1,7 @@
 import { fullVideo, images } from '../../content/images';
 import { paths } from '../../lib/paths';
 import { Button } from '../ui/Button';
-import { Photo, PhotoStrip } from '../ui/Photo';
+import { PhotoStrip } from '../ui/Photo';
 import { EdgeShards } from '../ui/Shards';
 import { TypedTitle, type TitlePart } from '../ui/Typing';
 
@@ -22,10 +22,8 @@ export function Hero() {
     <section id="top" className="relative flex h-[min(100svh,980px)] min-h-[720px] items-center justify-center overflow-hidden bg-[#111] text-center">
       {video ? (
         <video className="absolute inset-0 h-full w-full object-cover" src={video} poster={poster} autoPlay muted loop playsInline aria-hidden="true" />
-      ) : mosaic.length ? (
-        <PhotoStrip photos={mosaic} count={4} rows={2} tone="#1d1d1d" />
       ) : (
-        <Photo tone="#1a1a1a" />
+        <PhotoStrip photos={mosaic} count={4} rows={2} tone="#1d1d1d" />
       )}
       <div
         aria-hidden="true"
@@ -47,14 +45,17 @@ export function Hero() {
         </div>
       </div>
 
-      <a
-        href={fullVideo}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute right-6 top-[104px] hidden rounded-full border border-white/15 bg-ink/55 px-[15px] py-[9px] font-mono text-[13px] text-white md:block"
-      >
-        ▶ ver o vídeo completo
-      </a>
+      {/* Only with a video on the hero: no promise of a video that is not there. */}
+      {video && fullVideo && (
+        <a
+          href={fullVideo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute right-6 top-[104px] hidden rounded-full border border-white/15 bg-ink/55 px-[15px] py-[9px] font-mono text-[13px] text-white md:block"
+        >
+          ▶ ver o vídeo completo
+        </a>
+      )}
       <EdgeShards className="h-[clamp(90px,13vw,180px)]" />
       <span aria-hidden="true" className="absolute bottom-[26px] left-8 font-mono text-xs text-faint">
         desce ↓
