@@ -46,6 +46,73 @@
   }
 }
 
+/* ---------- menu hub (see components/layout/Header.tsx) ---------- */
+@keyframes hub-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hub-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+@keyframes hub-item {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hub-in {
+  animation: hub-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top right;
+}
+.hub-out {
+  animation: hub-out 0.18s ease-in both;
+  transform-origin: top right;
+}
+.hub-item {
+  animation: hub-item 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-in,
+  .hub-out,
+  .hub-item {
+    animation: none;
+  }
+}
+
+/* ---------- page entrance (see components/layout/Layout.tsx) ---------- */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
+
 /* ---------- reveal on scroll (see components/ui/Reveal.tsx) ---------- */
 .reveal {
   opacity: 0;
