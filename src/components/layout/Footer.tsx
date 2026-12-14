@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { tagline } from '../../content/site';
-import { brand } from '../../content/sponsors';
+import { images } from '../../content/images';
 import { contactEmail, links } from '../../lib/links';
 import { paths } from '../../lib/paths';
 import { Button } from '../ui/Button';
@@ -26,7 +26,7 @@ export function Footer() {
         </svg>
         <div className="shell relative flex flex-wrap justify-between gap-10">
           <div className="max-w-[340px] flex-[1_1_280px]">
-            <img src={brand.logoWhite} alt="Hack SP" className="block h-[30px]" />
+            <img src={images.logoWhite} alt="Hack SP" className="block h-[30px]" />
             <p className="mt-4 text-[15px] leading-normal text-[#b5b5b5]">{tagline} Sem fins lucrativos, código aberto.</p>
             <Button to={paths.join} className="mt-[22px]">
               Quero participar

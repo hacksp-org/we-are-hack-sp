@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { prefersReducedMotion } from '../../lib/motion';
-import { mascots } from '../../content/mascots';
+import { images } from '../../content/images';
 
 /**
  * The plane capybara flying down a dashed line as the page scrolls, behind
@@ -80,7 +80,7 @@ export function PlaneTrack({ children }: { children: ReactNode }) {
         <path ref={line} d={PATH} fill="none" stroke="#fff" strokeOpacity="0.2" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         <path ref={trail} d={PATH} fill="none" stroke="#FA1629" strokeWidth="3" strokeLinecap="round" pathLength={1000} strokeDasharray="1000" strokeDashoffset="1000" vectorEffect="non-scaling-stroke" />
       </svg>
-      <img ref={plane} src={mascots.plane} alt="" className="pointer-events-none absolute left-0 top-0 z-0 w-[120px] will-change-transform md:w-[250px]" style={{ transform: 'translate(-999px, 0)' }} />
+      <img ref={plane} src={images.mascots.plane} alt="" className="pointer-events-none absolute left-0 top-0 z-0 w-[120px] will-change-transform md:w-[250px]" style={{ transform: 'translate(-999px, 0)' }} />
       {children}
     </div>
   );

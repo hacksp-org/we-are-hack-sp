@@ -1,5 +1,5 @@
 import { faq, steps } from '../../content/site';
-import { media } from '../../content/media';
+import { images } from '../../content/images';
 import { useEvents } from '../../lib/events';
 import { links } from '../../lib/links';
 import { paths } from '../../lib/paths';
@@ -52,7 +52,7 @@ export function HowItWorks() {
       id="como"
       className="relative z-[1] mt-10 scroll-mt-24 overflow-hidden bg-red [clip-path:polygon(0_5%,100%_0,100%_100%,0_94%)]"
     >
-      <PhotoStrip photos={media.howItWorks} count={3} tone="#e0606b" />
+      <PhotoStrip photos={images.howItWorks} count={3} tone="#e0606b" />
       <div aria-hidden="true" className="absolute inset-0 bg-red/90" />
       <svg aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="none" className="pointer-events-none absolute bottom-0 left-0 h-[200px] w-full">
         <polygon points="0,60 760,220 0,220" fill="#151515" />
@@ -84,7 +84,7 @@ export function Community() {
     <section id="comunidade" className="shell relative z-[1] pb-16 pt-24">
       <Reveal>
         <div className="relative overflow-hidden rounded-panel border border-line bg-card text-center">
-          <Photo src={media.community} tone="#1d1d1d" />
+          <Photo src={images.community} tone="#1d1d1d" />
           <div aria-hidden="true" className="absolute inset-0 bg-ink/70" />
           <BaseShards />
           <div className="relative flex flex-col items-center px-6 pb-[clamp(90px,9vw,130px)] pt-[clamp(36px,5vw,64px)]">
@@ -188,7 +188,7 @@ export function FinalCta() {
   return (
     <section id="decolar" className="relative px-4 pb-6 pt-16">
       <div className="relative overflow-hidden rounded-panel bg-red text-center">
-        <PhotoStrip photos={media.finalCta} count={4} tone="#e0606b" />
+        <PhotoStrip photos={images.finalCta} count={4} tone="#e0606b" />
         <div aria-hidden="true" className="absolute inset-0 bg-red/85" />
         <PanelShards />
         <div className="relative flex flex-col items-center px-6 pb-[130px] pt-[120px]">

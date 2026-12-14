@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { nav, type NavId } from '../../content/site';
-import { brand } from '../../content/sponsors';
+import { images } from '../../content/images';
 import { links } from '../../lib/links';
 import { paths } from '../../lib/paths';
 import { CornerShard } from '../ui/Shards';
@@ -43,7 +43,7 @@ export function Header({ current }: { current: NavId }) {
         }`}
       >
         <Link to={paths.home} aria-label="Hack SP, início" className="shrink-0">
-          <img src={brand.logoWhite} alt="Hack SP" className="block h-6" />
+          <img src={images.logoWhite} alt="Hack SP" className="block h-6" />
         </Link>
 
         <nav aria-label="Principal" className="hidden gap-0.5 text-sm font-medium lg:flex">

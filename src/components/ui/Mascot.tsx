@@ -1,4 +1,6 @@
-import { mascots } from '../../content/mascots';
+import { images } from '../../content/images';
+
+const mascots = images.mascots;
 
 /** The capybara; `coding` sits in a rounded box because it is drawn on dark grey. */
 export function Mascot({ kind, className = '', alt = '' }: { kind: keyof typeof mascots; className?: string; alt?: string }) {

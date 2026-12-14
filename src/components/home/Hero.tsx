@@ -1,4 +1,4 @@
-import { media } from '../../content/media';
+import { fullVideo, images } from '../../content/images';
 import { paths } from '../../lib/paths';
 import { Button } from '../ui/Button';
 import { Photo, PhotoStrip } from '../ui/Photo';
@@ -17,7 +17,7 @@ const title: TitlePart[] = [
  * black wedges where the hero meets the page.
  */
 export function Hero() {
-  const { video, poster, mosaic } = media.hero;
+  const { video, poster, mosaic } = images.hero;
   return (
     <section id="top" className="relative flex h-[min(100svh,980px)] min-h-[720px] items-center justify-center overflow-hidden bg-[#111] text-center">
       {video ? (
@@ -48,7 +48,7 @@ export function Hero() {
       </div>
 
       <a
-        href={media.fullVideo}
+        href={fullVideo}
         target="_blank"
         rel="noopener noreferrer"
         className="absolute right-6 top-[104px] hidden rounded-full border border-white/15 bg-ink/55 px-[15px] py-[9px] font-mono text-[13px] text-white md:block"

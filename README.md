@@ -62,13 +62,13 @@ Vite + React + Tailwind, no animation or UI library. Most changes are a data edi
 | To change… | Edit |
 |---|---|
 | Texts shared by several sections (nav, FAQ, "how it works") | `src/content/site.ts` |
-| Background photos and the hero video | `src/content/media.ts` |
-| Winning projects (the home gallery appears when this has entries) | `src/content/projects.ts` |
-| Partner logos | `src/content/sponsors.ts` |
+| **Any image or video** (hero, backgrounds, mascots, logo) — upload to cdn.hacksp.org, then set the path | `src/content/images.ts` (the folders are listed at the top) |
+| Winning projects (the home gallery appears when this has entries; images under `site/projetos/` on the CDN) | `src/content/projects.ts` |
+| Partner logos (files under `sponsors/` on the CDN) | `src/content/sponsors.ts` |
 | Colours and short name of an event's cards | `src/content/eventThemes.ts` |
 | Sign-up questions per profile | `src/content/registration.ts` |
 | Code of conduct, terms, safeguarding | `src/content/legal/*.pt.md` |
-| Events (dates, FAQ, photos, links) | the `events` repository (`events.json`), no deploy needed |
+| Events, including their photos and banner (dates, FAQ, links) | the `events` repository (`events.json`), no deploy needed |
 | A link to another site | `src/lib/links.ts` |
 | A page address | `src/lib/paths.ts` + `src/routes.tsx` |
 

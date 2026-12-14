@@ -1,7 +1,7 @@
 /**
  * A background photo (or video) that fills its `relative` parent. With no
  * `src` it paints a neutral tone, so a section looks finished before its
- * photos exist — set them in `src/content/media.ts` or events.json.
+ * photos exist — set them in `src/content/images.ts` or events.json.
  */
 interface Props {
   src?: string;
