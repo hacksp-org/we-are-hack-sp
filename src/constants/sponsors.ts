@@ -23,4 +23,8 @@ export const sponsors = [
     alt: 'NewHack',
     src: cdn('sponsors/newhack-white.avif'),
   },
+  {
+    alt: 'NOIC',
+    src: cdn('sponsors/noic.webp'),
+  },
 ];
