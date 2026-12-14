@@ -13,6 +13,7 @@ export const paths = {
   hackathons: '/hackathons',
   event: (slug: string) => `/hackathons/${slug}`,
   foton: '/foton',
+  project: (slug: string) => `/projetos/${slug}`,
   join: '/join',
   transparency: '/transparencia',
   conduct: '/conduct',

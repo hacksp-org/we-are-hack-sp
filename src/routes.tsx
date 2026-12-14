@@ -7,6 +7,7 @@ import { Hackathons } from './pages/Hackathons';
 import { HowItWorks } from './pages/HowItWorks';
 import { Home } from './pages/Home';
 import { Join } from './pages/Join';
+import { ProjectPage } from './pages/Project';
 import { LegalRoute } from './pages/LegalRoute';
 import { NotFound, Volunteer } from './pages/Simple';
 import { Transparency } from './pages/Transparency';
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
       { path: paths.event(':slug'), element: <EventPage />, handle: { nav: 'hackathons' } },
       // The whole series; hacksp.org/foton is printed on the Refratar posters.
       { path: paths.foton, element: <FotonPage />, handle: { nav: 'evento' } },
+      { path: paths.project(':slug'), element: <ProjectPage />, handle: { nav: 'hackathons' } },
       { path: paths.howItWorks, element: <HowItWorks />, handle: { nav: 'como' } },
       { path: paths.join, element: <Join />, handle: { nav: 'outro' } },
       { path: paths.transparency, element: <Transparency />, handle: { nav: 'transparencia' } },

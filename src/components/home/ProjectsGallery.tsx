@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { prizesByEvent } from '../../content/awards';
 import { themeFor } from '../../content/eventThemes';
 import { projects, type Project } from '../../content/projects';
+import { paths } from '../../lib/paths';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHead } from '../ui/SectionHead';
@@ -62,12 +64,8 @@ function slotsFor(eventId: string): { prize: string; project?: Project }[] {
 }
 
 function WinnerCard({ project, prize, tone, eventTitle }: { project: Project; prize: string; tone: string; eventTitle: string }) {
-  const Card = project.url ? 'a' : 'div';
   return (
-    <Card
-      {...(project.url ? { href: project.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="block h-full overflow-hidden rounded-[22px] border border-line bg-card transition-transform hover:-translate-y-1"
-    >
+    <Link to={paths.project(project.slug)} className="block h-full overflow-hidden rounded-[22px] border border-line bg-card transition-transform hover:-translate-y-1">
       {project.image && (
         <div className="relative aspect-[16/10]">
           <Photo src={project.image} tone={tone} alt={`Tela do projeto ${project.name}`} />
@@ -77,10 +75,10 @@ function WinnerCard({ project, prize, tone, eventTitle }: { project: Project; pr
         <span className="inline-block rounded-full bg-red px-2.5 py-1 font-mono text-xs font-bold">{prize}</span>
         <h3 className="mb-1 mt-2.5 text-xl font-bold">{project.name}</h3>
         <p className="font-mono text-[13px] text-faint">
-          {project.team} · {eventTitle}
+          {project.team ?? project.members.join(', ')} · {eventTitle}
         </p>
       </div>
-    </Card>
+    </Link>
   );
 }
 
