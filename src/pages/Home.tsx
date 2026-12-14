@@ -5,7 +5,6 @@ import { useReveal } from '../hooks/useReveal';
 import { configUrl } from '../config/config';
 import { DiscordIcon } from '../components/icons';
 import { SponsorMarquee } from '../components/SponsorMarquee';
-import { sponsors } from '../constants/sponsors';
 import { useEvents, type EventCard } from '../hooks/useEvents';
 import { brand } from '../constants/cdn';
 import type { EventInfo } from '../constants/events';
@@ -27,7 +26,6 @@ export function Home() {
       <About cards={cards} loading={loading} />
       <Transparency />
       <Support />
-      <Sponsors />
     </>
   );
 }
@@ -468,46 +466,6 @@ function Support() {
             <p className="m-0 mt-1 text-sm text-[#8f8f8f]">{configUrl.contactEmail}</p>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Sponsors() {
-  const { t } = useLanguage();
-
-  return (
-    <section id="sponsors" className="section-anchor border-t border-line bg-surface-alt">
-      <div className="mx-auto max-w-shell px-7 py-[72px]">
-        <div data-reveal className="mb-3 flex items-center gap-3">
-          <img src={brand.markRed} alt="" className="block h-5 w-auto" />
-          <p className="eyebrow m-0 text-primary">{t('sponsors.eyebrow')}</p>
-        </div>
-        <h2 data-reveal className="m-0 mb-9 font-display text-[32px] font-bold">
-          {t('home.trustedBy')}
-        </h2>
-
-        <div data-reveal className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
-          {sponsors.map((sponsor) => (
-            <div
-              key={sponsor.alt}
-              className="flex h-24 items-center justify-center border border-line bg-surface p-4"
-            >
-              <img
-                src={sponsor.src}
-                alt={sponsor.alt}
-                className="max-h-14 max-w-[160px] object-contain"
-              />
-            </div>
-          ))}
-        </div>
-
-        <p data-reveal className="m-0 mt-7 text-[15px] text-ink-muted">
-          {t('sponsors.cta')}{' '}
-          <a href="#apoie" className="border-b border-primary text-primary-ink">
-            {t('sponsors.ctaLink')}
-          </a>
-        </p>
       </div>
     </section>
   );

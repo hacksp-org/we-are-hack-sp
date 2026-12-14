@@ -37,7 +37,6 @@ export const translations = {
 
     "nav.community": "Comunidade",
     "nav.account": "Minha conta",
-    "nav.sponsors": "Patrocinadores",
 
     "home.eyebrow": "Hackathons feitos por estudantes · São Paulo",
     "home.title": "Hackathons feitos por e para estudantes do Ensino Médio.",
@@ -96,9 +95,6 @@ export const translations = {
     "support.donateCta": "Fazer uma doação",
     "support.sponsorCta": "Falar sobre patrocínio",
 
-    "sponsors.eyebrow": "Obrigado para nossos parceiros:",
-    "sponsors.cta": "Quer a sua organização aqui?",
-    "sponsors.ctaLink": "Fale com a gente sobre patrocínio.",
 
     "footer.tagline": "Hackathons feitos por e para estudantes do Ensino Médio em São Paulo.",
     "footer.sponsoredBy": "Fiscalmente patrocinado por:",
@@ -411,7 +407,6 @@ export const translations = {
 
     "nav.community": "Community",
     "nav.account": "My account",
-    "nav.sponsors": "Sponsors",
 
     "home.eyebrow": "Student-led hackathons · São Paulo",
     "home.title": "Hackathons made by and for high school students.",
@@ -470,9 +465,6 @@ export const translations = {
     "support.donateCta": "Make a donation",
     "support.sponsorCta": "Talk about sponsorship",
 
-    "sponsors.eyebrow": "Thanks to our partners:",
-    "sponsors.cta": "Want your organization here?",
-    "sponsors.ctaLink": "Talk to us about sponsorship.",
 
     "footer.tagline": "Hackathons made by and for high school students in São Paulo.",
     "footer.sponsoredBy": "Fiscally sponsored by:",
