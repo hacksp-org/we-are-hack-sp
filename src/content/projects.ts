@@ -54,6 +54,18 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  // TEST PROJECT: made up, to see the gallery and the project page. Delete this block.
+  {
+    slug: 'projeto-de-teste',
+    name: 'Projeto de teste',
+    eventId: 'foton-noic',
+    prize: '1º lugar',
+    description: 'Um projeto inventado só para testar a galeria e a página do projeto. Aqui entra uma ou duas frases sobre o que ele faz.',
+    members: ['Ana Souza', 'Bruno Lima', 'Carla Dias'],
+    team: 'Time de teste',
+    github: 'https://github.com/hacksp-org',
+    image: '/og.jpg',
+  },
   // EXAMPLE (copy, un-comment and edit):
   // {
   //   slug: 'nome-do-projeto',

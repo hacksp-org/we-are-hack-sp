@@ -11,7 +11,8 @@ import { SectionHead } from '../ui/SectionHead';
 /**
  * Winning projects, one tab per hackathon and one card per prize in
  * content/awards.ts. A prize with no project yet shows "a divulgar"; the
- * whole section stays hidden until `projects.ts` has an entry.
+ * whole section stays hidden until `projects.ts` has an entry. On phones the
+ * cards sit in a sideways scroller instead of a tall stack.
  */
 export function ProjectsGallery() {
   const eventIds = Object.keys(prizesByEvent).filter((id) => projects.some((p) => p.eventId === id));
@@ -42,9 +43,9 @@ export function ProjectsGallery() {
           ))}
         </div>
       </SectionHead>
-      <div id="premiados" role="tabpanel" aria-labelledby={`tab-${eventId}`} className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[18px]">
+      <div id="premiados" role="tabpanel" aria-labelledby={`tab-${eventId}`} className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[18px] max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:gap-3 max-md:overflow-x-auto max-md:px-5 max-md:py-1 max-md:[scrollbar-width:none]">
         {winners.map(({ prize, project }, i) => (
-          <Reveal key={`${eventId}-${i}`} delay={i * 80}>
+          <Reveal key={`${eventId}-${i}`} delay={i * 80} className="max-md:w-[72%] max-md:shrink-0 max-md:snap-start">
             {project ? <WinnerCard project={project} prize={prize} tone={theme.bg} eventTitle={theme.title} /> : <PendingCard prize={prize} />}
           </Reveal>
         ))}
