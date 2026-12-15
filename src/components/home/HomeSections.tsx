@@ -107,6 +107,7 @@ export function Community() {
                 ))}
               </div>
               <Mascot kind="coding" className="discord-mascot w-[180px] max-md:w-[120px]" alt="Capivara do Hack SP programando no notebook" />
+              <span aria-hidden="true" className="discord-typing"><i /><i /><i /></span>
               <span aria-hidden="true" className="discord-online" />
             </div>
             <p className="mb-2.5 mt-6 font-mono text-sm text-red">// comunidade</p>

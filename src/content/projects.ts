@@ -22,7 +22,8 @@ import { prizesByEvent } from './awards';
  *        description  short description (one or two sentences)
  *        members      names of the participants, one string each
  *        team         (optional) team name; the card shows it, or the members if empty
- *        github       (optional) link to the repository; the button only shows if set
+ *        github       (optional) link to the repository; without it the page shows a sad broken GitHub mark
+ *        demo         (optional) link to a demo video; the button only shows if set
  *        image        (optional) the banner, see below
  *   3. Save. The card appears in the home gallery (one tab per hackathon that
  *      has projects) and opens the project's page.
@@ -50,6 +51,8 @@ export interface Project {
   members: string[];
   team?: string;
   github?: string;
+  /** Link to a demo video (YouTube, Loom…); the button only shows if set. */
+  demo?: string;
   image?: string;
 }
 
@@ -62,6 +65,7 @@ export const projects: Project[] = [
     description:
       'O PULSO é uma plataforma de comunicação e gerenciamento de emergências desenvolvida para funcionar mesmo em situações de colapso da infraestrutura de telecomunicações, em casos de apagões solares.',
     members: ['Alexandre Ioannis Xylaras', 'Alice Carrara Ravagnani', 'Marcos Henrique Rigotti Cursino', 'Pedro Henrique Rigotti Cursino'],
+    demo: 'https://www.youtube.com/shorts/esDdkHh1WQU',
     image: '/projetos/pulso.jpg',
   },
   // EXAMPLE (copy, un-comment and edit):

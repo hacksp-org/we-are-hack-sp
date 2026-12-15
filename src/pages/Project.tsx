@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { Button, TextLink } from '../components/ui/Button';
+import { BrokenGithub } from '../components/ui/BrokenGithub';
 import { Photo } from '../components/ui/Photo';
 import { themeFor } from '../content/eventThemes';
 import { projectBySlug, type Project } from '../content/projects';
@@ -53,7 +54,17 @@ function ProjectView({ project }: { project: Project }) {
         )}
 
         <div className="mt-10 flex flex-wrap gap-3">
-          {project.github && <Button href={project.github}>Ver no GitHub</Button>}
+          {project.demo && <Button href={project.demo}>Ver a demo</Button>}
+          {project.github ? (
+            <Button href={project.github} variant={project.demo ? 'outline' : undefined}>
+              Ver no GitHub
+            </Button>
+          ) : (
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-dashed border-line px-4 py-2 font-mono text-[13px] text-faint">
+              <BrokenGithub className="h-7 w-7 text-[#8a8a8a]" />
+              sem GitHub por enquanto
+            </span>
+          )}
           <Button to={paths.event(project.eventId)} variant="outline">
             Ver o hackathon
           </Button>
