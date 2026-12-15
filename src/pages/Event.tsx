@@ -75,6 +75,18 @@ function EventDetails({ event }: { event: EventInfo }) {
         </div>
       </section>
 
+      {event.posterUrl && (
+        <section className="shell pt-7">
+          <img
+            src={event.posterUrl}
+            alt={`Arte de abertura: ${event.name.split('|')[0].trim()}`}
+            loading="lazy"
+            decoding="async"
+            className="block aspect-video w-full rounded-[22px] border border-line object-cover md:rounded-panel"
+          />
+        </section>
+      )}
+
       <section className="shell pt-7">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5 max-md:gap-0 max-md:overflow-hidden max-md:rounded-[22px] max-md:border max-md:border-line max-md:bg-card">
           {facts.map((fact) => (

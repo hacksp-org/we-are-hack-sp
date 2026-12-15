@@ -34,6 +34,8 @@ export interface EventInfo {
   websiteUrl?: string;
   registrationUrl?: string;
   bannerUrl?: string;
+  /** Opening artwork shown whole (16:9) on the event page, e.g. Fóton's welcome slide. */
+  posterUrl?: string;
   googleMapsUrl?: string;
   translations: { pt: EventCopy; en?: EventCopy };
   stats?: { participants: string; projects: string; duration: string };
