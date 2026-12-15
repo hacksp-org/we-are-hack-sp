@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prizesByEvent } from '../../content/awards';
 import { themeFor } from '../../content/eventThemes';
-import { projects, type Project } from '../../content/projects';
+import { projects, slotsFor, type Project } from '../../content/projects';
 import { paths } from '../../lib/paths';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
@@ -54,17 +54,7 @@ export function ProjectsGallery() {
   );
 }
 
-/** The prizes of an event in order, each with its project if there is one. Repeated labels take projects in list order. */
-function slotsFor(eventId: string): { prize: string; project?: Project }[] {
-  const taken = new Set<Project>();
-  return prizesByEvent[eventId].map((prize) => {
-    const project = projects.find((p) => p.eventId === eventId && p.prize === prize && !taken.has(p));
-    if (project) taken.add(project);
-    return { prize, project };
-  });
-}
-
-function WinnerCard({ project, prize, tone, eventTitle }: { project: Project; prize: string; tone: string; eventTitle: string }) {
+export function WinnerCard({ project, prize, tone, eventTitle }: { project: Project; prize: string; tone: string; eventTitle: string }) {
   return (
     <Link to={paths.project(project.slug)} className="block h-full overflow-hidden rounded-[22px] border border-line bg-card transition-transform hover:-translate-y-1">
       {project.image && (
@@ -76,7 +66,7 @@ function WinnerCard({ project, prize, tone, eventTitle }: { project: Project; pr
         <span className="inline-block rounded-full bg-red px-2.5 py-1 font-mono text-xs font-bold">{prize}</span>
         <h3 className="mb-1 mt-2.5 text-xl font-bold">{project.name}</h3>
         <p className="font-mono text-[13px] text-faint">
-          {project.team ?? project.members.join(', ')} · {eventTitle}
+          {[project.team ?? project.members.join(', '), eventTitle].filter(Boolean).join(' · ')}
         </p>
       </div>
     </Link>

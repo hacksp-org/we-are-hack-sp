@@ -39,14 +39,18 @@ function ProjectView({ project }: { project: Project }) {
         <h1 className="h-display mt-4 text-[clamp(38px,5.5vw,72px)]">{project.name}</h1>
         <p className="mt-5 max-w-[680px] text-[19px] leading-[1.6] text-[#d0d0d0]">{project.description}</p>
 
-        <h2 className="label mb-3 mt-10">// {project.members.length === 1 ? 'participante' : 'participantes'}</h2>
-        <ul className="flex flex-wrap gap-2">
-          {project.members.map((name) => (
-            <li key={name} className="rounded-full border border-line bg-card px-4 py-2 font-bold">
-              {name}
-            </li>
-          ))}
-        </ul>
+        {project.members.length > 0 && (
+          <>
+            <h2 className="label mb-3 mt-10">// {project.members.length === 1 ? 'participante' : 'participantes'}</h2>
+            <ul className="flex flex-wrap gap-2">
+              {project.members.map((name) => (
+                <li key={name} className="rounded-full border border-line bg-card px-4 py-2 font-bold">
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="mt-10 flex flex-wrap gap-3">
           {project.github && <Button href={project.github}>Ver no GitHub</Button>}

@@ -266,3 +266,31 @@
   .sway { animation: none; }
   .wiggle { animation: none; }
 }
+
+/* Discord hover on the community card: blurple tint, wiggling capybara, chat bubbles.
+   Only on devices that can hover, so a tap on a phone never leaves it stuck. */
+.discord-tint { background: radial-gradient(ellipse at 50% 20%, rgba(88, 101, 242, 0.55), rgba(88, 101, 242, 0.18) 70%); opacity: 0; transition: opacity 0.35s ease; }
+.discord-card { transition: border-color 0.35s ease, box-shadow 0.35s ease; }
+.discord-bubbles, .discord-online { display: none; }
+@media (hover: hover) {
+  .discord-card[data-discord='true'] { border-color: #5865f2; box-shadow: 0 0 0 1px #5865f2, 0 24px 70px -20px rgba(88, 101, 242, 0.65); }
+  .discord-card[data-discord='true'] .discord-tint { opacity: 1; }
+  .discord-card[data-discord='true'] .discord-mascot { animation: discord-wiggle 0.7s ease-in-out infinite; box-shadow: 0 0 0 3px #5865f2, 0 10px 40px rgba(88, 101, 242, 0.6); }
+  .discord-bubbles { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .discord-bubble { position: absolute; white-space: nowrap; padding: 6px 12px; border-radius: 16px 16px 16px 4px; background: #5865f2; color: #fff; font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(10px) scale(0.8); }
+  .discord-bubble-0 { left: calc(100% - 10px); top: 6px; }
+  .discord-bubble-1 { right: calc(100% - 6px); top: 42%; border-radius: 16px 16px 4px 16px; }
+  .discord-bubble-2 { left: calc(100% - 16px); bottom: 12%; background: #4752c4; }
+  .discord-card[data-discord='true'] .discord-bubble { animation: discord-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+  .discord-card[data-discord='true'] .discord-bubble-1 { animation-delay: 0.15s; }
+  .discord-card[data-discord='true'] .discord-bubble-2 { animation-delay: 0.3s; }
+  .discord-online { display: block; position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 9999px; background: #23a55a; border: 4px solid #1d1d1d; opacity: 0; transition: opacity 0.3s ease; }
+  .discord-card[data-discord='true'] .discord-online { opacity: 1; }
+}
+.discord-mascot { transition: box-shadow 0.35s ease; }
+@keyframes discord-wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-4px); } }
+@keyframes discord-pop { to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .discord-card[data-discord='true'] .discord-mascot { animation: none; }
+  .discord-card[data-discord='true'] .discord-bubble { animation-duration: 0.01s; animation-delay: 0s; }
+}

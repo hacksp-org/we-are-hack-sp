@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { faq } from '../../content/site';
 import { images } from '../../content/images';
 import { useEvents } from '../../lib/events';
@@ -72,11 +73,19 @@ export function HowItWorks() {
   );
 }
 
+/** Chat bubbles that pop above the capybara while it is hovered (see `.discord-*` in styles.css). */
+const bubbles = ['oi, pessoal!', 'bora montar time?', '#resenha'];
+
 export function Community() {
+  const [hover, setHover] = useState(false);
   return (
     <section id="comunidade" className="shell relative z-[1] pb-16 pt-24">
       <Reveal>
-        <div className="relative overflow-hidden rounded-panel border border-line bg-card text-center">
+        <div
+            data-discord={hover}
+            className="discord-card relative overflow-hidden rounded-panel border border-line bg-card text-center"
+          >
+          <div aria-hidden="true" className="discord-tint pointer-events-none absolute inset-0" />
           {images.community && (
             <>
               <Photo src={images.community} tone="#1d1d1d" />
@@ -85,7 +94,21 @@ export function Community() {
           )}
           <BaseShards />
           <div className="relative flex flex-col items-center px-6 pb-[clamp(90px,9vw,130px)] pt-[clamp(36px,5vw,64px)]">
-            <Mascot kind="coding" className="w-[180px] max-md:w-[120px]" alt="Capivara do Hack SP programando no notebook" />
+            <div
+              className="discord-capy relative"
+              onMouseEnter={() => setHover(true)}
+              onMouseLeave={() => setHover(false)}
+            >
+              <div aria-hidden="true" className="discord-bubbles">
+                {bubbles.map((text, i) => (
+                  <span key={text} className={`discord-bubble discord-bubble-${i}`}>
+                    {text}
+                  </span>
+                ))}
+              </div>
+              <Mascot kind="coding" className="discord-mascot w-[180px] max-md:w-[120px]" alt="Capivara do Hack SP programando no notebook" />
+              <span aria-hidden="true" className="discord-online" />
+            </div>
             <p className="mb-2.5 mt-6 font-mono text-sm text-red">// comunidade</p>
             <h2 className="max-w-[720px] text-[clamp(32px,4vw,48px)] max-md:text-[26px] font-bold leading-[1.06] tracking-[-0.025em]">
               O evento acaba. A resenha continua no Discord.

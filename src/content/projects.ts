@@ -54,17 +54,15 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // TEST PROJECT: made up, to see the gallery and the project page. Delete this block.
   {
-    slug: 'projeto-de-teste',
-    name: 'Projeto de teste',
+    slug: 'pulso',
+    name: 'PULSO',
     eventId: 'foton-noic',
     prize: '1º lugar',
-    description: 'Um projeto inventado só para testar a galeria e a página do projeto. Aqui entra uma ou duas frases sobre o que ele faz.',
-    members: ['Ana Souza', 'Bruno Lima', 'Carla Dias'],
-    team: 'Time de teste',
-    github: 'https://github.com/hacksp-org',
-    image: '/og.jpg',
+    description:
+      'O PULSO é uma plataforma de comunicação e gerenciamento de emergências desenvolvida para funcionar mesmo em situações de colapso da infraestrutura de telecomunicações, em casos de apagões solares.',
+    members: ['Alexandre Ioannis Xylaras', 'Alice Carrara Ravagnani', 'Marcos Henrique Rigotti Cursino', 'Pedro Henrique Rigotti Cursino'],
+    image: '/projetos/pulso.jpg',
   },
   // EXAMPLE (copy, un-comment and edit):
   // {
@@ -81,3 +79,13 @@ export const projects: Project[] = [
 ];
 
 export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
+
+/** The prizes of an event in order, each with its project if there is one. Repeated labels take projects in list order. */
+export function slotsFor(eventId: string): { prize: string; project?: Project }[] {
+  const taken = new Set<Project>();
+  return prizesByEvent[eventId].map((prize) => {
+    const project = projects.find((p) => p.eventId === eventId && p.prize === prize && !taken.has(p));
+    if (project) taken.add(project);
+    return { prize, project };
+  });
+}
