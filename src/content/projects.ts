@@ -20,6 +20,7 @@ import { prizesByEvent } from './awards';
  *                                       'Prêmio criativo', 'Prêmio técnico'
  *                       DRX and Daydream SP: '1º lugar', '2º lugar', '3º lugar'
  *        description  short description (one or two sentences)
+ *        summary      (optional) a short line for the cards; the card cuts `description` at two lines without it
  *        members      names of the participants, one string each
  *        team         (optional) team name; the card shows it, or the members if empty
  *        github       (optional) link to the repository; without it the page shows a sad broken GitHub mark
@@ -48,6 +49,8 @@ export interface Project {
   eventId: keyof typeof prizesByEvent | (string & {});
   prize: string;
   description: string;
+  /** (optional) one short line for the cards; without it the card shows the description cut at two lines. */
+  summary?: string;
   members: string[];
   team?: string;
   github?: string;
@@ -64,6 +67,7 @@ export const projects: Project[] = [
     prize: '1º lugar',
     description:
       'O PULSO é uma plataforma de comunicação e gerenciamento de emergências desenvolvida para funcionar mesmo em situações de colapso da infraestrutura de telecomunicações, em casos de apagões solares.',
+    summary: 'Alertas de emergência que funcionam sem internet, em apagões solares.',
     members: ['Alexandre Ioannis Xylaras', 'Alice Carrara Ravagnani', 'Marcos Henrique Rigotti Cursino', 'Pedro Henrique Rigotti Cursino'],
     demo: 'https://www.youtube.com/shorts/esDdkHh1WQU',
     image: '/projetos/pulso.jpg',
