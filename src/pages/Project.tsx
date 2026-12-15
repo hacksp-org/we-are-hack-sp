@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { Button, TextLink } from '../components/ui/Button';
 import { BrokenGithub } from '../components/ui/BrokenGithub';
+import { WinnerBackdrop } from '../components/ui/WinnerBackdrop';
 import { Photo } from '../components/ui/Photo';
 import { themeFor } from '../content/eventThemes';
 import { projectBySlug, type Project } from '../content/projects';
@@ -23,7 +24,9 @@ function ProjectView({ project }: { project: Project }) {
   const theme = themeFor(project.eventId, project.eventId);
 
   return (
-    <section className="shell pb-24 pt-[130px]">
+    <div className="relative overflow-hidden">
+      <WinnerBackdrop />
+      <section className="shell relative pb-24 pt-[130px]">
       <div className="mx-auto max-w-[920px]">
         <TextLink to={paths.event(project.eventId)}>← {theme.title}</TextLink>
 
@@ -70,6 +73,7 @@ function ProjectView({ project }: { project: Project }) {
           </Button>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

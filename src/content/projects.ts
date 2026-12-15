@@ -72,6 +72,17 @@ export const projects: Project[] = [
     demo: 'https://www.youtube.com/shorts/esDdkHh1WQU',
     image: '/projetos/pulso.jpg',
   },
+  {
+    slug: 'corre-pro-mercado',
+    name: 'Corre pro Mercado!',
+    eventId: 'foton-noic',
+    prize: '2º lugar',
+    summary: 'Jogo de sobrevivência: corra pelo mercado antes do apagão solar.',
+    description:
+      'Jogo de sobrevivência em duas fases. Primeiro, uma corrida pelo supermercado com R$ 100 e 60 segundos antes do apagão da tempestade solar. Depois, cinco dias sem energia, em que cada decisão sobre água, comida e risco muda o final.',
+    members: ['Gustavo Mirandola Bastos', 'Julia Greco', 'Leonardo Soares Fondello'],
+    demo: 'https://www.youtube.com/shorts/Y6mX_X9AzSc',
+  },
   // EXAMPLE (copy, un-comment and edit):
   // {
   //   slug: 'nome-do-projeto',

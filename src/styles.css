@@ -304,3 +304,16 @@
   .discord-card[data-discord='true'] .discord-mascot { animation: none; }
   .discord-card[data-discord='true'] .discord-bubble { animation-duration: 0.01s; animation-delay: 0s; }
 }
+
+/* Winner backdrop (components/ui/WinnerBackdrop.tsx): a glow that changes colour by itself, confetti and sparkles on black. */
+.win-glow { position: absolute; left: 50%; top: -10%; width: 140%; height: 80%; transform: translateX(-50%); filter: blur(30px); opacity: 0.55; background: radial-gradient(ellipse at 50% 30%, hsl(350 90% 50% / 0.8), transparent 65%); animation: win-hue 16s linear infinite; }
+.win-confetti { position: absolute; top: -40px; border-radius: 2px; opacity: 0.85; animation: win-fall linear infinite; }
+.win-sparkle { position: absolute; color: #ffd75e; opacity: 0; animation: win-twinkle 3.6s ease-in-out infinite; }
+@keyframes win-hue { 0% { filter: blur(30px) hue-rotate(0deg); } 100% { filter: blur(30px) hue-rotate(360deg); } }
+@keyframes win-fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(115vh) rotate(540deg); } }
+@keyframes win-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .win-glow, .win-confetti, .win-sparkle { animation: none; }
+  .win-confetti { display: none; }
+  .win-sparkle { opacity: 0.5; }
+}
