@@ -63,7 +63,16 @@ export function WinnerCard({ project, prize, tone, eventTitle }: { project: Proj
         </div>
       )}
       <div className="px-5 pb-5 pt-[18px]">
-        <span className="inline-block rounded-full bg-red px-2.5 py-1 font-mono text-xs font-bold">{prize}</span>
+        <div className="flex flex-wrap gap-1.5">
+          <span className="inline-block rounded-full bg-red px-2.5 py-1 font-mono text-xs font-bold">{prize}</span>
+          {[project.prize, ...(project.extraPrizes ?? [])]
+            .filter((p) => p !== prize)
+            .map((p) => (
+              <span key={p} className="inline-block rounded-full border border-[#ffd75e]/60 px-2.5 py-1 font-mono text-xs font-bold text-[#ffd75e]">
+                {p}
+              </span>
+            ))}
+        </div>
         <h3 className="mb-1 mt-2.5 text-xl font-bold">{project.name}</h3>
         <p className="line-clamp-2 text-sm leading-[1.5] text-[#c4c4c4]">{project.summary ?? project.description}</p>
         <p className="mt-2.5 truncate font-mono text-[13px] text-faint">

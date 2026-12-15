@@ -7,9 +7,8 @@ import { Photo } from '../components/ui/Photo';
 import { Reveal } from '../components/ui/Reveal';
 import { EdgeShards } from '../components/ui/Shards';
 import { themeFor } from '../content/eventThemes';
-import { prizesByEvent } from '../content/awards';
 import { editionOf } from '../content/foton';
-import { slotsFor } from '../content/projects';
+import { winnersOf } from '../content/projects';
 import { coverOf, useEvent, type EventInfo } from '../lib/events';
 import { links } from '../lib/links';
 import { paths } from '../lib/paths';
@@ -45,7 +44,7 @@ function EventDetails({ event }: { event: EventInfo }) {
   // The recap ("o que rolou") only makes sense with photos to show; until then it is just the description.
   const hasRecap = photos.length > 0;
   // Award-winning projects of this hackathon, in prize order (content/projects.ts).
-  const winners = (prizesByEvent[event.id] ? slotsFor(event.id) : []).filter((w) => w.project);
+  const winners = winnersOf(event.id);
 
   const facts = [
     { label: 'Quando', value: pt.date },
@@ -171,9 +170,9 @@ function EventDetails({ event }: { event: EventInfo }) {
           <p className="label mb-2.5">// premiados</p>
           <h2 className="h-section mb-6">Projetos que ganharam</h2>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[18px] max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:px-[11vw] max-md:py-1 max-md:[scrollbar-width:none]">
-            {winners.map(({ prize, project }) => (
-              <div key={project!.slug} className="max-md:w-[78vw] max-md:shrink-0 max-md:snap-center">
-                <WinnerCard project={project!} prize={prize} tone={theme.bg} eventTitle={theme.title} />
+            {winners.map((project) => (
+              <div key={project.slug} className="max-md:w-[78vw] max-md:shrink-0 max-md:snap-center">
+                <WinnerCard project={project} prize={project.prize} tone={theme.bg} eventTitle={theme.title} />
               </div>
             ))}
           </div>

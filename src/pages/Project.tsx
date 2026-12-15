@@ -38,6 +38,11 @@ function ProjectView({ project }: { project: Project }) {
 
         <div className="mt-7 flex flex-wrap items-center gap-2 font-mono text-xs">
           <span className="rounded-full bg-red px-2.5 py-1 font-bold">{project.prize}</span>
+          {project.extraPrizes?.map((p) => (
+            <span key={p} className="rounded-full border border-[#ffd75e]/60 px-2.5 py-1 font-bold text-[#ffd75e]">
+              {p}
+            </span>
+          ))}
           <span className="rounded-full border border-white/30 px-2.5 py-1">{theme.title}</span>
         </div>
         <h1 className="h-display mt-4 text-[clamp(38px,5.5vw,72px)]">{project.name}</h1>

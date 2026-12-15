@@ -48,6 +48,8 @@ export interface Project {
   name: string;
   eventId: keyof typeof prizesByEvent | (string & {});
   prize: string;
+  /** (optional) special prizes on top of `prize`, e.g. ['Prêmio técnico']; same labels as in content/awards.ts. */
+  extraPrizes?: string[];
   description: string;
   /** (optional) one short line for the cards; without it the card shows the description cut at two lines. */
   summary?: string;
@@ -65,6 +67,7 @@ export const projects: Project[] = [
     name: 'PULSO',
     eventId: 'foton-noic',
     prize: '1º lugar',
+    extraPrizes: ['Prêmio técnico'],
     description:
       'O PULSO é uma plataforma de comunicação e gerenciamento de emergências desenvolvida para funcionar mesmo em situações de colapso da infraestrutura de telecomunicações, em casos de apagões solares.',
     summary: 'Alertas de emergência que funcionam sem internet, em apagões solares.',
@@ -77,12 +80,37 @@ export const projects: Project[] = [
     name: 'Corre pro Mercado!',
     eventId: 'foton-noic',
     prize: '2º lugar',
+    extraPrizes: ['Prêmio criativo'],
     summary: 'Jogo de sobrevivência: corra pelo mercado antes do apagão solar.',
     description:
       'Jogo de sobrevivência em duas fases. Primeiro, uma corrida pelo supermercado com R$ 100 e 60 segundos antes do apagão da tempestade solar. Depois, cinco dias sem energia, em que cada decisão sobre água, comida e risco muda o final.',
     members: ['Gustavo Mirandola Bastos', 'Julia Greco', 'Leonardo Soares Fondello'],
     demo: 'https://www.youtube.com/shorts/Y6mX_X9AzSc',
     image: '/projetos/corre-pro-mercado.jpg',
+  },
+  {
+    slug: 'solaris',
+    name: 'Projeto Solaris',
+    eventId: 'foton-noic',
+    prize: '3º lugar',
+    summary: 'Jogo educativo e divertido sobre apagões solares.',
+    description: 'Jogo educativo e divertido sobre apagões solares. Há um executável no GitHub para testar.',
+    members: ['Bruno Donattic Nogueira Molina', 'Mattias Lapolla', 'Pedro Magalhães Fernandes Batista'],
+    github: 'https://github.com/BrunoDNM/Projeto-Solaris',
+    image: '/projetos/solaris.jpg',
+  },
+  {
+    slug: 'the-big-olympic-bang',
+    name: 'The Big Olympic Bang',
+    eventId: 'foton-noic',
+    prize: '3º lugar',
+    summary: 'Quiz de ciência para sobreviver ao apagão solar.',
+    description:
+      'Um quiz para sobreviver ao apagão solar. Com 3 vidas, o jogador responde perguntas de física e engenharia, como foguetes, luz natural e armazenamento de energia, e aprende com a explicação de cada resposta.',
+    members: ['Christopher Guevara Castaneda', 'Gabriel Tesolin de Siqueira', 'Gabriella Sanches Manfredini', 'Willian de Jesus Ferreira'],
+    github: 'https://github.com/tesolin/The-big-solar-bang',
+    demo: 'https://www.youtube.com/watch?v=kHexTBuI57A',
+    image: '/projetos/the-big-olympic-bang.jpg',
   },
   // EXAMPLE (copy, un-comment and edit):
   // {
@@ -100,12 +128,26 @@ export const projects: Project[] = [
 
 export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
 
-/** The prizes of an event in order, each with its project if there is one. Repeated labels take projects in list order. */
+/**
+ * The prizes of an event in order, each with its project if there is one. A
+ * project fills the slot of its `prize` and the slots of its `extraPrizes`.
+ * Repeated labels ("3º lugar" twice) take different projects, in list order.
+ */
 export function slotsFor(eventId: string): { prize: string; project?: Project }[] {
-  const taken = new Set<Project>();
+  const taken = new Map<string, Set<Project>>();
   return prizesByEvent[eventId].map((prize) => {
-    const project = projects.find((p) => p.eventId === eventId && p.prize === prize && !taken.has(p));
-    if (project) taken.add(project);
+    const used = taken.get(prize) ?? new Set<Project>();
+    const project = projects.find((p) => p.eventId === eventId && (p.prize === prize || p.extraPrizes?.includes(prize)) && !used.has(p));
+    if (project) used.add(project);
+    taken.set(prize, used);
     return { prize, project };
   });
+}
+
+/** Winners of an event, each project once, in prize order. */
+export function winnersOf(eventId: string): Project[] {
+  if (!prizesByEvent[eventId]) return [];
+  const list: Project[] = [];
+  for (const { project } of slotsFor(eventId)) if (project && !list.includes(project)) list.push(project);
+  return list;
 }
