@@ -317,3 +317,7 @@
   .win-confetti { display: none; }
   .win-sparkle { opacity: 0.5; }
 }
+
+.win-crown { transform-origin: 50% 100%; animation: win-crown 3.2s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255, 210, 90, 0.6)); }
+@keyframes win-crown { 0%, 100% { transform: rotate(-12deg) translateY(0); } 50% { transform: rotate(-9deg) translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .win-crown { animation: none; } }

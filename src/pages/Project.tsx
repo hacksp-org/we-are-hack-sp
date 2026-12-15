@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { Button, TextLink } from '../components/ui/Button';
 import { BrokenGithub } from '../components/ui/BrokenGithub';
+import { Crown } from '../components/ui/Crown';
 import { WinnerBackdrop } from '../components/ui/WinnerBackdrop';
 import { Photo } from '../components/ui/Photo';
 import { themeFor } from '../content/eventThemes';
@@ -45,7 +46,10 @@ function ProjectView({ project }: { project: Project }) {
           ))}
           <span className="rounded-full border border-white/30 px-2.5 py-1">{theme.title}</span>
         </div>
-        <h1 className="h-display mt-4 text-[clamp(38px,5.5vw,72px)]">{project.name}</h1>
+        <div className={`relative ${project.prize === '1º lugar' ? 'mt-14 max-md:mt-12' : 'mt-4'}`}>
+          {project.prize === '1º lugar' && <Crown className="win-crown absolute -top-9 -left-3 h-10 w-12 max-md:-top-7 max-md:h-8 max-md:w-10" />}
+          <h1 className="h-display text-[clamp(38px,5.5vw,72px)]">{project.name}</h1>
+        </div>
         <p className="mt-5 max-w-[680px] text-[19px] leading-[1.6] text-[#d0d0d0]">{project.description}</p>
 
         {project.members.length > 0 && (

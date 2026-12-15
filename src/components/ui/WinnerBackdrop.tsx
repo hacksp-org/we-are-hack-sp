@@ -21,7 +21,7 @@ const sparkles = Array.from({ length: 8 }, (_, i) => ({
 
 export function WinnerBackdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="win-glow" />
       {confetti.map((c, i) => (
         <span

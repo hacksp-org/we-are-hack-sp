@@ -4,6 +4,7 @@ import { prizesByEvent } from '../../content/awards';
 import { themeFor } from '../../content/eventThemes';
 import { projects, slotsFor, type Project } from '../../content/projects';
 import { paths } from '../../lib/paths';
+import { Crown } from '../ui/Crown';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHead } from '../ui/SectionHead';
@@ -56,7 +57,8 @@ export function ProjectsGallery() {
 
 export function WinnerCard({ project, prize, tone, eventTitle }: { project: Project; prize: string; tone: string; eventTitle: string }) {
   return (
-    <Link to={paths.project(project.slug)} className="block h-full overflow-hidden rounded-[22px] border border-line bg-card transition-transform hover:-translate-y-1">
+    <Link to={paths.project(project.slug)} className="relative block h-full overflow-hidden rounded-[22px] border border-line bg-card transition-transform hover:-translate-y-1">
+      {prize === '1º lugar' && <Crown className="absolute left-3 top-3 z-[1] h-8 w-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]" />}
       {project.image && (
         <div className="relative aspect-[16/10]">
           <Photo src={project.image} tone={tone} alt={`Tela do projeto ${project.name}`} />
