@@ -27,7 +27,7 @@ export function ProjectsGallery() {
 
   return (
     <section id="projetos" className="shell relative z-[1] pb-16 pt-24">
-      <SectionHead label="galeria" title="Olha o que a galera já construiu" lead="Projetos premiados nos nossos hackathons, feitos em um dia por gente de 14 a 18 anos.">
+      <SectionHead label="galeria" title="Olha o que a galera já construiu" lead="Projetos premiados nos nossos hackathons, feitos em um dia por gente de 13 a 18 anos.">
         <div role="tablist" aria-label="Hackathon" className="mt-[22px] flex flex-wrap justify-center gap-2">
           {eventIds.map((id) => (
             <button

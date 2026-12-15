@@ -50,7 +50,7 @@ function EventDetails({ event }: { event: EventInfo }) {
   const facts = [
     { label: 'Quando', value: pt.date },
     { label: 'Onde', value: pt.location },
-    { label: 'Para quem', value: details.audience ?? 'Estudantes do Ensino Médio, de 14 a 18 anos' },
+    { label: 'Para quem', value: details.audience ?? 'Estudantes do Ensino Médio, de 13 a 18 anos' },
   ];
 
   return (
