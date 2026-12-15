@@ -82,6 +82,7 @@ export const projects: Project[] = [
       'Jogo de sobrevivência em duas fases. Primeiro, uma corrida pelo supermercado com R$ 100 e 60 segundos antes do apagão da tempestade solar. Depois, cinco dias sem energia, em que cada decisão sobre água, comida e risco muda o final.',
     members: ['Gustavo Mirandola Bastos', 'Julia Greco', 'Leonardo Soares Fondello'],
     demo: 'https://www.youtube.com/shorts/Y6mX_X9AzSc',
+    image: '/projetos/corre-pro-mercado.jpg',
   },
   // EXAMPLE (copy, un-comment and edit):
   // {
