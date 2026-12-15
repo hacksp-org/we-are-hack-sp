@@ -1,3 +1,5 @@
+import { Loader } from './Loader';
+
 /**
  * Placeholders shown while data from the network is on its way, shaped like
  * what will replace them so the page does not jump. Opacity-only pulse, off
@@ -11,6 +13,7 @@ export function Skeleton({ className = '' }: { className?: string }) {
 export function EventCardSkeleton() {
   return (
     <div role="status" aria-label="Carregando evento" className="skeleton relative min-h-[360px] overflow-hidden rounded-card bg-card max-md:min-h-[290px] max-md:w-[78vw] max-md:shrink-0">
+      <Loader compact className="absolute inset-x-0 top-[38%] -translate-y-1/2" />
       <div className="absolute inset-x-[26px] bottom-[26px] flex flex-col gap-3 max-md:inset-x-5 max-md:bottom-5">
         <div className="h-3 w-2/3 rounded-full bg-white/10" />
         <div className="h-10 w-1/2 rounded-xl bg-white/10" />
@@ -23,7 +26,8 @@ export function EventCardSkeleton() {
 /** Same footprint as a row of the hackathons list. */
 export function EventRowSkeleton() {
   return (
-    <div role="status" aria-label="Carregando evento" className="skeleton flex min-h-[320px] flex-col justify-end gap-3 rounded-[28px] bg-card p-8 max-md:min-h-[260px] max-md:p-5">
+    <div role="status" aria-label="Carregando evento" className="skeleton relative flex min-h-[320px] flex-col justify-end gap-3 rounded-[28px] bg-card p-8 max-md:min-h-[260px] max-md:p-5">
+      <Loader compact className="absolute inset-x-0 top-[40%] -translate-y-1/2" />
       <div className="h-3 w-1/3 rounded-full bg-white/10" />
       <div className="h-12 w-1/2 rounded-xl bg-white/10" />
       <div className="h-3 w-2/3 rounded-full bg-white/10" />
@@ -35,7 +39,9 @@ export function EventRowSkeleton() {
 export function EventPageSkeleton() {
   return (
     <div role="status" aria-label="Carregando evento" className="px-4 pt-[100px]">
-      <div className="skeleton min-h-[560px] rounded-panel bg-card max-md:min-h-[340px]" />
+      <div className="skeleton relative flex min-h-[560px] items-center justify-center rounded-panel bg-card max-md:min-h-[340px]">
+        <Loader />
+      </div>
       <div className="shell mt-7 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
         {[0, 1, 2].map((i) => (
           <div key={i} className="skeleton h-24 rounded-card bg-card" />
