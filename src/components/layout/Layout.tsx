@@ -32,7 +32,7 @@ export function Layout() {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-ink">
+    <div className="min-h-screen overflow-x-clip bg-ink">
       <Header current={current} />
       <main>
         {/* Keyed by path: every page mounts fresh and plays the entrance (styles.css). */}

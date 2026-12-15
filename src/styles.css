@@ -332,3 +332,8 @@
 .discord-card[data-onscreen='false'] .discord-online::after,
 .discord-card[data-onscreen='false'] .discord-typing,
 .discord-card[data-onscreen='false'] .discord-typing i { animation-play-state: paused; }
+
+/* Skeletons (components/ui/Skeleton.tsx): a slow opacity pulse, nothing that repaints. */
+.skeleton { animation: skeleton 1.6s ease-in-out infinite; }
+@keyframes skeleton { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

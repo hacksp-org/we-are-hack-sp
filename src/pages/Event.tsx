@@ -5,6 +5,7 @@ import { Button } from '../components/ui/Button';
 import { Mascot } from '../components/ui/Mascot';
 import { Photo } from '../components/ui/Photo';
 import { Reveal } from '../components/ui/Reveal';
+import { EventPageSkeleton } from '../components/ui/Skeleton';
 import { EdgeShards } from '../components/ui/Shards';
 import { themeFor } from '../content/eventThemes';
 import { editionOf } from '../content/foton';
@@ -26,11 +27,11 @@ const OFFICIAL_SITE = 'Site oficial do evento';
  */
 export function EventPage() {
   const slug = useParams().slug ?? '';
-  const { event, loading, failed } = useEvent(slug);
+  const { event, loading, failed, retry } = useEvent(slug);
   usePageTitle(event ? themeFor(event.id, event.name).title || event.name : 'Evento');
 
-  if (loading) return <div className="shell pt-[150px]"><div className="h-[560px] animate-pulse rounded-panel bg-card" /></div>;
-  if (!event) return <EventMissing failed={failed} />;
+  if (loading) return <EventPageSkeleton />;
+  if (!event) return <EventMissing failed={failed} onRetry={retry} />;
   return <EventDetails event={event} />;
 }
 
@@ -211,15 +212,22 @@ function EventDetails({ event }: { event: EventInfo }) {
   );
 }
 
-function EventMissing({ failed }: { failed: boolean }) {
+function EventMissing({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
   return (
     <section className="shell flex flex-col items-center pb-24 pt-[160px] max-md:pt-[120px] text-center">
       <Mascot kind="hoodie" className="w-[200px]" />
       <h1 className="h-display mt-6 text-[clamp(36px,5vw,56px)]">{failed ? 'Não deu pra carregar o evento.' : 'Esse evento não existe.'}</h1>
       <p className="mt-4 text-lg text-muted">{failed ? 'Pode ser a conexão. Tenta de novo daqui a pouco.' : 'Talvez o link esteja errado. Os eventos estão todos aqui:'}</p>
-      <Button to={paths.hackathons} className="mt-7">
-        Ver os hackathons
-      </Button>
+      <div className="mt-7 flex flex-wrap justify-center gap-3">
+        {failed && (
+          <button type="button" onClick={onRetry} className="min-h-12 rounded-full bg-red px-7 font-bold transition-transform hover:-translate-y-0.5">
+            Tentar de novo
+          </button>
+        )}
+        <Button to={paths.hackathons} variant={failed ? 'outline' : 'red'}>
+          Ver os hackathons
+        </Button>
+      </div>
     </section>
   );
 }

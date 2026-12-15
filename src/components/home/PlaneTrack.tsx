@@ -7,9 +7,12 @@ import { images } from '../../content/images';
  * the sections it wraps. The red trail fills up to the plane; when the plane
  * reaches the last card it comes to the front and parks under the card's text.
  *
- * Progress comes from where the wrapper sits on screen, eased toward the
- * target while the page moves. The animation loop sleeps once the plane has
- * settled, so an idle page costs nothing. The line is drawn in a
+ * Progress comes from the scroll position, eased toward the target while the
+ * page moves. Smoothness rules this file follows:
+ *   - the animation loop sleeps once the plane has settled (an idle page costs nothing);
+ *   - sizes are measured only when the page is resized, never inside a frame;
+ *   - per frame only `transform` is written: the plane moves, and the red trail
+ *     is revealed by sliding a clipping box, so nothing is ever repainted. The line is drawn in a
  * 1000×1000 box stretched over the wrapper. It starts a little below the top
  * so the plane does not sit on the partners strip.
  */
@@ -29,7 +32,8 @@ const PHONE = '(max-width: 767px)';
 export function PlaneTrack({ children }: { children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
   const line = useRef<SVGPathElement>(null);
-  const trail = useRef<SVGPathElement>(null);
+  const clip = useRef<HTMLDivElement>(null);
+  const trailBox = useRef<HTMLDivElement>(null);
   const plane = useRef<HTMLImageElement>(null);
   const [compact, setCompact] = useState(() => window.matchMedia(PHONE).matches);
 
@@ -46,55 +50,75 @@ export function PlaneTrack({ children }: { children: ReactNode }) {
     const box = track.current;
     const path = line.current;
     const img = plane.current;
-    if (!box || !path || !img) return;
+    const clipper = clip.current;
+    const inner = trailBox.current;
+    if (!box || !path || !img || !clipper || !inner) return;
 
     const length = path.getTotalLength();
-    const samples = Array.from({ length: 601 }, (_, i) => {
+    // Points along the path, measured once: where it is (x, y) and which way it heads.
+    const pts = Array.from({ length: 601 }, (_, i) => {
       const l = (length * i) / 600;
-      return { l, y: path.getPointAtLength(l).y };
+      const a = path.getPointAtLength(l);
+      const b = path.getPointAtLength(Math.min(length, l + 6));
+      return { x: a.x, y: a.y, vx: b.x - a.x, vy: b.y - a.y };
     });
-    const y0 = samples[0].y;
-    const y1 = samples[samples.length - 1].y;
-    const state = { p: 0, dir: 1, ang: 0 };
-
-    const progress = () => {
-      const rect = box.getBoundingClientRect();
-      const span = rect.height - window.innerHeight;
-      return span <= 0 ? 0 : Math.min(1, Math.max(0, -rect.top / span));
-    };
-
+    const y0 = pts[0].y;
+    const y1 = pts[pts.length - 1].y;
     const cta = box.querySelector<HTMLElement>('#decolar');
     const card = cta?.firstElementChild as HTMLElement | null;
+
+    // Sizes, refreshed on resize only.
+    const m = { top: 0, w: 1, h: 1, imgH: 1, cardTop: 0, cardBottom: 0 };
+    const measure = () => {
+      m.top = box.getBoundingClientRect().top + window.scrollY;
+      m.w = box.offsetWidth / 1000;
+      m.h = box.offsetHeight / 1000;
+      m.imgH = img.offsetHeight;
+      m.cardTop = cta && card ? cta.offsetTop + card.offsetTop : Infinity;
+      m.cardBottom = card ? m.cardTop + card.offsetHeight : Infinity;
+    };
+    measure();
+
+    const state = { p: 0, dir: 1, ang: 0 };
+    const progress = () => {
+      const span = box.offsetHeight - window.innerHeight;
+      return span <= 0 ? 0 : Math.min(1, Math.max(0, (window.scrollY - m.top) / span));
+    };
 
     /** Puts the plane on the line for progress `p`; returns true once its tilt and facing have settled. */
     const place = (p: number): boolean => {
       const targetY = y0 + (y1 - y0) * p;
-      const s = samples.find((q) => q.y >= targetY) ?? samples[samples.length - 1];
-      const a = path.getPointAtLength(s.l);
-      const b = path.getPointAtLength(Math.min(length, s.l + 6));
-      const w = box.offsetWidth / 1000;
-      const h = box.offsetHeight / 1000;
-      const dx = (b.x - a.x) * w;
-      const dy = (b.y - a.y) * h;
+      let lo = 0;
+      let hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].y >= targetY) hi = mid;
+        else lo = mid + 1;
+      }
+      const s = pts[lo];
+      const dx = s.vx * m.w;
+      const dy = s.vy * m.h;
       const dir = dx < -0.5 ? -1 : 1;
       const ang = Math.max(-22, Math.min(22, (Math.atan2(dy, Math.abs(dx) + 0.001) * 180) / Math.PI));
       state.dir += (dir - state.dir) * 0.1;
       state.ang += (ang - state.ang) * 0.1;
-      let y = a.y * h;
+      const pathY = s.y * m.h;
+      let y = pathY;
       let front = false;
-      if (cta && card) {
-        const cardTop = cta.offsetTop + card.offsetTop;
-        const cardBottom = cardTop + card.offsetHeight;
+      if (m.cardTop !== Infinity) {
         // Over the last stretch the plane drifts to a spot just under the card's text, whatever the page height.
-        const dock = cardBottom - img.offsetHeight * 0.75 - 14;
+        const dock = m.cardBottom - m.imgH * 0.75 - 14;
         const k = Math.min(1, Math.max(0, (p - 0.9) / 0.1));
-        y += (dock - y1 * h) * k * k * (3 - 2 * k);
+        y += (dock - y1 * m.h) * k * k * (3 - 2 * k);
         // In front of the card as soon as it touches it, so it never slips behind the red.
-        front = y + img.offsetHeight * 0.45 >= cardTop;
+        front = y + m.imgH * 0.45 >= m.cardTop;
       }
       img.style.zIndex = front ? '3' : '0';
-      img.style.transform = `translate(${a.x * w}px, ${y}px) translate(-50%, -55%) scaleX(${state.dir.toFixed(3)}) rotate(${state.ang.toFixed(2)}deg)`;
-      if (trail.current) trail.current.style.strokeDashoffset = String(1000 - (1000 * s.l) / length);
+      img.style.transform = `translate(${s.x * m.w}px, ${y}px) translate(-50%, -55%) scaleX(${state.dir.toFixed(3)}) rotate(${state.ang.toFixed(2)}deg)`;
+      // The red trail: a box clipped to [0, pathY] slides down while its content slides back up.
+      const H = box.offsetHeight;
+      clipper.style.transform = `translate3d(0, ${(pathY - H).toFixed(1)}px, 0)`;
+      inner.style.transform = `translate3d(0, ${(H - pathY).toFixed(1)}px, 0)`;
       return Math.abs(dir - state.dir) < 0.01 && Math.abs(ang - state.ang) < 0.05;
     };
 
@@ -116,15 +140,19 @@ export function PlaneTrack({ children }: { children: ReactNode }) {
     const wake = () => {
       if (!frame) frame = requestAnimationFrame(tick);
     };
+    const remeasure = () => {
+      measure();
+      wake();
+    };
     wake();
     window.addEventListener('scroll', wake, { passive: true });
-    window.addEventListener('resize', wake);
-    const resize = new ResizeObserver(wake); // images and events.json change the page height
+    window.addEventListener('resize', remeasure);
+    const resize = new ResizeObserver(remeasure); // images and events.json change the page height
     resize.observe(box);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', wake);
-      window.removeEventListener('resize', wake);
+      window.removeEventListener('resize', remeasure);
       resize.disconnect();
     };
   }, [compact]);
@@ -133,8 +161,17 @@ export function PlaneTrack({ children }: { children: ReactNode }) {
     <div ref={track} className="relative">
       <svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible">
         <path ref={line} d={d} fill="none" stroke="#fff" strokeOpacity="0.2" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        <path ref={trail} d={d} fill="none" stroke="#FA1629" strokeWidth="3" strokeLinecap="round" pathLength={1000} strokeDasharray="1000" strokeDashoffset="1000" vectorEffect="non-scaling-stroke" />
       </svg>
+      {/* The red trail is drawn once; the clipping box above slides over it (transforms only). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div ref={clip} className="absolute inset-x-0 top-0 h-full overflow-hidden will-change-transform" style={{ transform: 'translate3d(0, -100%, 0)' }}>
+          <div ref={trailBox} className="absolute inset-0 will-change-transform">
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+              <path d={d} fill="none" stroke="#FA1629" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </div>
+        </div>
+      </div>
       <img ref={plane} src={images.mascots.plane} alt="" className="pointer-events-none absolute left-0 top-0 z-0 w-[88px] will-change-transform md:w-[250px]" style={{ transform: 'translate(-999px, 0)' }} />
       {children}
     </div>

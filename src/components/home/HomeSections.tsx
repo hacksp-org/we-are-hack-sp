@@ -9,6 +9,7 @@ import { StepCards } from './StepCards';
 import { Accordion } from '../ui/Accordion';
 import { Button, TextLink } from '../ui/Button';
 import { Mascot } from '../ui/Mascot';
+import { EventCardSkeleton, LoadError } from '../ui/Skeleton';
 import { Photo, PhotoStrip } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHead } from '../ui/SectionHead';
@@ -18,7 +19,7 @@ import { Link } from 'react-router-dom';
 
 /** Up to three events: upcoming first, then the most recent past ones. From events.json. */
 export function EventsStrip() {
-  const { upcoming, past, loading, failed } = useEvents();
+  const { upcoming, past, loading, failed, retry } = useEvents();
   const shown = [...upcoming, ...past].slice(0, 3);
   return (
     <section id="eventos" className="shell relative z-[1] pb-24 pt-16">
@@ -36,14 +37,14 @@ export function EventsStrip() {
       />
       {/* Phones: one event at a time in a sideways scroller, the next one peeking; from md up: the grid. */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(270px,1fr))] gap-[18px] max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:px-[11vw] max-md:py-1 max-md:[scrollbar-width:none]">
-        {loading && [0, 1, 2].map((i) => <div key={i} className="min-h-[360px] animate-pulse rounded-card bg-card max-md:w-[78vw] max-md:shrink-0" />)}
+        {loading && [0, 1, 2].map((i) => <EventCardSkeleton key={i} />)}
         {shown.map((event, i) => (
           <Reveal key={event.id} delay={i * 80} className="max-md:w-[78vw] max-md:shrink-0 max-md:snap-center">
             <EventCard event={event} />
           </Reveal>
         ))}
       </div>
-      {failed && <p className="mt-4 text-center text-faint">Não deu pra carregar os eventos agora. Tenta de novo daqui a pouco.</p>}
+      {failed && <div className="mt-4"><LoadError onRetry={retry} /></div>}
     </section>
   );
 }

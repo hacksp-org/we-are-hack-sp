@@ -99,7 +99,7 @@ function TravellingStar({ edition, y }: { edition: Edition; y: number }) {
 
 function EditionCard({ edition, number, active }: { edition: Edition; number: number; active: boolean }) {
   // Date comes from events.json for editions that have an event.
-  const { event } = useEvent(edition.eventId ?? '');
+  const { event, loading } = useEvent(edition.eventId ?? '');
   const when = event?.translations.pt.date ?? edition.when;
   const soon = edition.status === 'soon';
 
@@ -120,7 +120,7 @@ function EditionCard({ edition, number, active }: { edition: Edition; number: nu
         </div>
         <div>
           <dt className="sr-only">Quando</dt>
-          <dd>{when}</dd>
+          <dd>{loading && edition.eventId ? <span aria-hidden="true" className="skeleton inline-block h-4 w-28 rounded-full bg-current opacity-20 align-middle" /> : when}</dd>
         </div>
       </dl>
       {!soon && <p className="mt-4 font-bold">Ver o {edition.name} →</p>}

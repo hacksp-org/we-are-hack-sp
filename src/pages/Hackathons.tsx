@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { EventRowSkeleton, LoadError } from '../components/ui/Skeleton';
 import { PageHead } from '../components/layout/PageHead';
 import { Button } from '../components/ui/Button';
 import { Mascot } from '../components/ui/Mascot';
@@ -13,7 +14,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 /** Every event in events.json: what is coming, then what already happened. */
 export function Hackathons() {
   usePageTitle('Hackathons');
-  const { upcoming, past, loading, failed } = useEvents();
+  const { upcoming, past, loading, failed, retry } = useEvents();
 
   return (
     <>
@@ -27,8 +28,10 @@ export function Hackathons() {
               <EventRow key={event.id} event={event} />
             ))}
           </div>
+        ) : loading ? (
+          <EventRowSkeleton />
         ) : (
-          !loading && (
+          !failed && (
             <div className="flex flex-wrap items-center gap-6 rounded-card border-2 border-dashed border-white/30 p-7">
               <Mascot kind="hoodie" className="w-[150px]" />
               <div className="min-w-[240px] flex-1">
@@ -43,8 +46,8 @@ export function Hackathons() {
 
       <section className="shell pb-24">
         <h2 className="mb-4 text-2xl max-md:text-xl font-bold">Já aconteceram</h2>
-        {loading && <div className="h-80 animate-pulse rounded-[28px] bg-card" />}
-        {failed && <p className="text-faint">Não deu pra carregar os eventos agora. Tenta de novo daqui a pouco.</p>}
+        {loading && <EventRowSkeleton />}
+        {failed && <LoadError onRetry={retry} />}
         <div className="flex flex-col gap-[18px]">
           {past.map((event) => (
             <EventRow key={event.id} event={event} />
