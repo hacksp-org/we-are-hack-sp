@@ -50,7 +50,7 @@ export function Header({ current }: { current: NavId }) {
           open
             ? 'max-w-[1000px] border-white/10 bg-card'
             : glass
-              ? 'max-w-[1000px] border-white/10 bg-ink/55 shadow-[0_10px_30px_rgba(0,0,0,0.3)] backdrop-blur-[18px] backdrop-saturate-150'
+              ? 'max-w-[1000px] border-white/10 bg-ink/80 shadow-[0_10px_30px_rgba(0,0,0,0.3)] md:bg-ink/55 md:backdrop-blur-[14px]'
               : 'max-w-[1320px] border-transparent bg-transparent'
         }`}
       >

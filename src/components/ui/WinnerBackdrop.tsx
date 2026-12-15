@@ -4,7 +4,7 @@
  * twinkle. CSS only (see `.win-*` in styles.css); positions are computed from
  * the index so every render looks the same. Static with "reduce motion".
  */
-const confetti = Array.from({ length: 22 }, (_, i) => ({
+const confetti = Array.from({ length: 12 }, (_, i) => ({
   left: (i * 37 + 11) % 100,
   delay: -((i * 53) % 18),
   duration: 14 + ((i * 7) % 9),
@@ -12,7 +12,7 @@ const confetti = Array.from({ length: 22 }, (_, i) => ({
   hue: [0, 45, 200, 140, 285][i % 5],
 }));
 
-const sparkles = Array.from({ length: 8 }, (_, i) => ({
+const sparkles = Array.from({ length: 6 }, (_, i) => ({
   left: 6 + ((i * 29) % 88),
   top: 8 + ((i * 41) % 70),
   delay: -((i * 13) % 7),
@@ -22,7 +22,9 @@ const sparkles = Array.from({ length: 8 }, (_, i) => ({
 export function WinnerBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="win-glow" />
+      <div className="win-glow win-glow-0" />
+      <div className="win-glow win-glow-1" />
+      <div className="win-glow win-glow-2" />
       {confetti.map((c, i) => (
         <span
           key={i}

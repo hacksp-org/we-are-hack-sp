@@ -273,13 +273,14 @@
 .discord-card { transition: border-color 0.35s ease, box-shadow 0.35s ease; }
 .discord-bubbles { display: none; }
 /* Idle hints that the capybara is alive: a green "online" dot and, every few seconds, a typing bubble. Both run on touch screens too. */
-.discord-online { display: block; position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 9999px; background: #23a55a; border: 4px solid #1d1d1d; animation: discord-online 2.4s ease-in-out infinite; }
+.discord-online { display: block; position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 9999px; background: #23a55a; border: 4px solid #1d1d1d; }
+.discord-online::after { content: ''; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid #23a55a; animation: discord-online 2.4s ease-out infinite; }
 .discord-typing { position: absolute; left: calc(100% - 14px); top: 4px; display: flex; gap: 4px; padding: 9px 12px; border-radius: 16px 16px 16px 4px; background: #5865f2; opacity: 0; pointer-events: none; z-index: 2; animation: discord-typing 7s ease-in-out infinite; }
 .discord-typing i { width: 6px; height: 6px; border-radius: 9999px; background: #fff; animation: discord-dot 1s ease-in-out infinite; }
 .discord-typing i:nth-child(2) { animation-delay: 0.15s; }
 .discord-typing i:nth-child(3) { animation-delay: 0.3s; }
 .discord-card[data-discord='true'] .discord-typing { display: none; }
-@keyframes discord-online { 0%, 100% { box-shadow: 0 0 0 0 rgba(35, 165, 90, 0.6); } 50% { box-shadow: 0 0 0 7px rgba(35, 165, 90, 0); } }
+@keyframes discord-online { 0% { transform: scale(0.9); opacity: 0.8; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes discord-typing { 0%, 55%, 100% { opacity: 0; transform: translateY(8px) scale(0.8); } 62%, 90% { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes discord-dot { 0%, 100% { opacity: 0.4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
 @media (hover: hover) {
@@ -299,21 +300,27 @@
 @keyframes discord-wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-4px); } }
 @keyframes discord-pop { to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .discord-online, .discord-typing, .discord-typing i { animation: none; }
+  .discord-online::after, .discord-typing, .discord-typing i { animation: none; }
   .discord-typing { opacity: 1; transform: none; }
   .discord-card[data-discord='true'] .discord-mascot { animation: none; }
   .discord-card[data-discord='true'] .discord-bubble { animation-duration: 0.01s; animation-delay: 0s; }
 }
 
 /* Winner backdrop (components/ui/WinnerBackdrop.tsx): a glow that changes colour by itself, confetti and sparkles on black. */
-.win-glow { position: absolute; left: 50%; top: -10%; width: 140%; height: 80%; transform: translateX(-50%); filter: blur(30px); opacity: 0.55; background: radial-gradient(ellipse at 50% 30%, hsl(350 90% 50% / 0.8), transparent 65%); animation: win-hue 16s linear infinite; }
-.win-confetti { position: absolute; top: -40px; border-radius: 2px; opacity: 0.85; animation: win-fall linear infinite; }
+.win-glow { position: absolute; left: 50%; top: -10%; width: 140%; height: 80%; transform: translateX(-50%); opacity: 0; animation: win-hue 18s ease-in-out infinite; will-change: opacity; }
+.win-glow-0 { background: radial-gradient(ellipse at 50% 30%, hsl(350 90% 50% / 0.5), transparent 65%); }
+.win-glow-1 { background: radial-gradient(ellipse at 50% 30%, hsl(45 95% 55% / 0.45), transparent 65%); animation-delay: -12s; }
+.win-glow-2 { background: radial-gradient(ellipse at 50% 30%, hsl(215 90% 58% / 0.45), transparent 65%); animation-delay: -6s; }
+.win-confetti { position: absolute; top: -40px; border-radius: 2px; opacity: 0.85; animation: win-fall linear infinite; will-change: transform; }
 .win-sparkle { position: absolute; color: #ffd75e; opacity: 0; animation: win-twinkle 3.6s ease-in-out infinite; }
-@keyframes win-hue { 0% { filter: blur(30px) hue-rotate(0deg); } 100% { filter: blur(30px) hue-rotate(360deg); } }
+@keyframes win-hue { 0%, 100% { opacity: 0; } 30%, 36% { opacity: 1; } 66% { opacity: 0; } }
+@keyframes win-fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(115vh) rotate(540deg); } }
+@keyframes win-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1) rotate(45deg); } }
 @keyframes win-fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(115vh) rotate(540deg); } }
 @keyframes win-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1) rotate(45deg); } }
 @media (prefers-reduced-motion: reduce) {
   .win-glow, .win-confetti, .win-sparkle { animation: none; }
+  .win-glow-0 { opacity: 1; }
   .win-confetti { display: none; }
   .win-sparkle { opacity: 0.5; }
 }
@@ -321,3 +328,7 @@
 .win-crown { transform-origin: 50% 100%; animation: win-crown 3.2s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255, 210, 90, 0.6)); }
 @keyframes win-crown { 0%, 100% { transform: rotate(-12deg) translateY(0); } 50% { transform: rotate(-9deg) translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .win-crown { animation: none; } }
+
+.discord-card[data-onscreen='false'] .discord-online::after,
+.discord-card[data-onscreen='false'] .discord-typing,
+.discord-card[data-onscreen='false'] .discord-typing i { animation-play-state: paused; }

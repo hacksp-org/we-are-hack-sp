@@ -22,7 +22,8 @@ export function ProjectsGallery() {
 
   const eventId = eventIds.includes(selected) ? selected : eventIds[0];
   const theme = themeFor(eventId, eventId);
-  const winners = slotsFor(eventId);
+  // A project that also won a special prize is one card (its extra prizes are badges), not one card per prize.
+  const winners = slotsFor(eventId).filter(({ prize, project }) => !project || project.prize === prize);
 
   return (
     <section id="projetos" className="shell relative z-[1] pb-16 pt-24">

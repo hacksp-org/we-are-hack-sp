@@ -1,17 +1,32 @@
+import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { paths } from './lib/paths';
-import { EventPage } from './pages/Event';
-import { FotonPage } from './pages/Foton';
-import { Hackathons } from './pages/Hackathons';
-import { HowItWorks } from './pages/HowItWorks';
 import { Home } from './pages/Home';
-import { Join } from './pages/Join';
-import { ProjectPage } from './pages/Project';
-import { LegalRoute } from './pages/LegalRoute';
 import { NotFound, Volunteer } from './pages/Simple';
-import { Transparency } from './pages/Transparency';
-import { Unsubscribe } from './pages/Unsubscribe';
+
+// Everything but the home loads on demand, so the first visit downloads less.
+const EventPage = lazy(() => import('./pages/Event').then((m) => ({ default: m.EventPage })));
+const FotonPage = lazy(() => import('./pages/Foton').then((m) => ({ default: m.FotonPage })));
+const Hackathons = lazy(() => import('./pages/Hackathons').then((m) => ({ default: m.Hackathons })));
+const HowItWorks = lazy(() => import('./pages/HowItWorks').then((m) => ({ default: m.HowItWorks })));
+const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
+const ProjectPage = lazy(() => import('./pages/Project').then((m) => ({ default: m.ProjectPage })));
+const LegalRoute = lazy(() => import('./pages/LegalRoute').then((m) => ({ default: m.LegalRoute })));
+const Transparency = lazy(() => import('./pages/Transparency').then((m) => ({ default: m.Transparency })));
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe').then((m) => ({ default: m.Unsubscribe })));
+
+// Once the home is up and the browser is idle, fetch the pages people go to next, so the first click is instant.
+const idle = (fn: () => void) => {
+  if (window.requestIdleCallback) window.requestIdleCallback(fn);
+  else setTimeout(fn, 2000);
+};
+idle(() => {
+  void import('./pages/Join');
+  void import('./pages/Hackathons');
+  void import('./pages/Event');
+  void import('./pages/Project');
+});
 
 /**
  * Every page of hacksp.org. `handle.nav` marks which header item is active.

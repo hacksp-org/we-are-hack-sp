@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { faq } from '../../content/site';
 import { images } from '../../content/images';
 import { useEvents } from '../../lib/events';
@@ -78,10 +78,20 @@ const bubbles = ['oi, pessoal!', 'bora montar time?', '#resenha'];
 
 export function Community() {
   const [hover, setHover] = useState(false);
+  const card = useRef<HTMLDivElement>(null);
+  // The idle hints (online dot, typing bubble) only run while the card is on screen.
+  useEffect(() => {
+    const el = card.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => el.setAttribute('data-onscreen', String(entry.isIntersecting)));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <section id="comunidade" className="shell relative z-[1] pb-16 pt-24">
       <Reveal>
         <div
+            ref={card}
             data-discord={hover}
             className="discord-card relative overflow-hidden rounded-panel border border-line bg-card text-center"
           >

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { Suspense, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router-dom';
 import type { NavId } from '../../content/site';
 import { Footer } from './Footer';
@@ -37,7 +37,9 @@ export function Layout() {
       <main>
         {/* Keyed by path: every page mounts fresh and plays the entrance (styles.css). */}
         <div key={pathname} className="page-enter">
-          <Outlet />
+          <Suspense fallback={<div className="min-h-[70vh]" />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
       <Footer />
