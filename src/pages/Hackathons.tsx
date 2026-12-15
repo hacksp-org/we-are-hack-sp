@@ -71,7 +71,7 @@ function EventRow({ event }: { event: EventInfo }) {
           </div>
         )}
         <div className="flex flex-[1_1_460px] flex-col gap-3.5 p-7 md:p-9">
-          <span className="font-mono text-[13px]">
+          <span className="font-mono text-[13px] min-[1000px]:mt-12">
             {pt.date} · {pt.location.split(' - ')[0]}
           </span>
           <h3 className="text-[clamp(40px,4.6vw,64px)] max-md:text-[32px] font-bold leading-none tracking-tightest" style={{ textShadow: theme.titleShadow }}>

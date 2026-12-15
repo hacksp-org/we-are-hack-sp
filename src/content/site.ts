@@ -31,7 +31,7 @@ export const faq = [
   { question: 'Quanto custa?', answer: 'Nada. Inscrição, comida, materiais e prêmios são de graça pra todo mundo, sempre.' },
   {
     question: 'Quem pode participar?',
-    answer: 'Estudantes do Ensino Médio, mais ou menos de 14 a 18 anos. Sempre com adultos supervisionando e um código de conduta.',
+    answer: 'Estudantes do Ensino Médio, mais ou menos de 13 a 18 anos. Sempre com adultos supervisionando e um código de conduta.',
   },
   {
     question: 'Tenho menos de 18. E aí?',

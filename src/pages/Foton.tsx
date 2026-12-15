@@ -22,7 +22,7 @@ export function FotonPage() {
       <PageHead
         label="fóton"
         title="Fóton: hackathons de ciência e tecnologia."
-        lead="Uma série de hackathons gratuitos para estudantes do Ensino Médio, de 14 a 18 anos, com temas de ciência e tecnologia. O nome vem do fóton, a partícula de luz: cada edição é um comportamento da luz."
+        lead="Uma série de hackathons gratuitos para estudantes do Ensino Médio, de 13 a 18 anos, com temas de ciência e tecnologia. O nome vem do fóton, a partícula de luz: cada edição é um comportamento da luz."
       />
 
       <section className="shell pb-20">
