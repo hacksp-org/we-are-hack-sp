@@ -1,0 +1,339 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Only what Tailwind classes cannot say well lives here: keyframes, the
+ * typing caret, the reveal-on-scroll states and the legal-document prose.
+ * Everything else is a utility class on the component.
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink font-sans text-white;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid theme('colors.red.DEFAULT');
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Page column: 1240 wide with side padding that tightens on phones. */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 md:px-7;
+  }
+  .h-display {
+    @apply font-bold leading-[0.98] tracking-tightest;
+  }
+  .h-section {
+    @apply text-[clamp(32px,4.4vw,54px)] max-md:text-[26px] font-bold leading-[1.04] tracking-[-0.025em];
+  }
+  .label {
+    @apply font-mono text-sm text-red;
+  }
+}
+
+/* ---------- menu hub (see components/layout/Header.tsx) ---------- */
+@keyframes hub-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hub-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+@keyframes hub-item {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hub-in {
+  animation: hub-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top right;
+}
+.hub-out {
+  animation: hub-out 0.18s ease-in both;
+  transform-origin: top right;
+}
+.hub-item {
+  animation: hub-item 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-in,
+  .hub-out,
+  .hub-item {
+    animation: none;
+  }
+}
+
+/* ---------- page entrance (see components/layout/Layout.tsx) ---------- */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
+
+/* ---------- reveal on scroll (see components/ui/Reveal.tsx) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- typing (TypedTitle, CodeSnippet) ---------- */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.typed-char {
+  opacity: 0;
+}
+.typed-char.is-on {
+  opacity: 1;
+}
+.typed-char.is-cursor {
+  position: relative;
+}
+.typed-char.is-cursor::after {
+  content: '';
+  position: absolute;
+  right: -0.09em;
+  top: 0.08em;
+  width: 0.07em;
+  height: 0.86em;
+  background: theme('colors.red.DEFAULT');
+  animation: blink 1s steps(1) infinite;
+}
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  background: theme('colors.red.DEFAULT');
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* ---------- header entrance ---------- */
+@keyframes drop-in {
+  from {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+}
+.drop-in {
+  animation: drop-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .typed-char {
+    opacity: 1;
+  }
+  .typed-char.is-cursor::after,
+  .caret::after {
+    animation: none;
+  }
+  .marquee,
+  .drop-in {
+    animation: none;
+  }
+}
+
+/* ---------- legal documents (pages/Legal.tsx renders Markdown here) ---------- */
+.doc h2,
+.doc h3 {
+  @apply mb-3.5 mt-11 text-2xl font-bold tracking-[-0.01em];
+}
+.doc p,
+.doc li {
+  @apply text-[17px] leading-[1.7] text-[#d6d6d6];
+}
+.doc p {
+  @apply mb-3;
+}
+.doc ul,
+.doc ol {
+  @apply mb-3 flex flex-col gap-2 pl-[22px];
+}
+.doc ul {
+  @apply list-disc;
+}
+.doc ol {
+  @apply list-decimal;
+}
+.doc strong {
+  @apply text-white;
+}
+.doc a {
+  @apply text-white underline decoration-red underline-offset-4 hover:text-red-soft;
+}
+.doc code {
+  @apply rounded-md bg-[#242424] px-1.5 py-0.5 font-mono text-[15px];
+}
+.doc hr {
+  @apply hidden;
+}
+/* The "Resumo" quote at the top of each document becomes the summary box. */
+.doc blockquote {
+  @apply mt-8 rounded-[20px] border border-white/30 px-[26px] py-6;
+}
+.doc blockquote p {
+  @apply mb-2.5 last:mb-0;
+}
+.doc blockquote p:first-child strong:first-child {
+  @apply block font-mono text-xs uppercase text-red;
+}
+
+/* The Estrelinha that walks down the Fóton trail: always a little restless. */
+@keyframes wiggle {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  25% { transform: translateY(-5px) rotate(4deg); }
+  50% { transform: translateY(0) rotate(9deg); }
+  75% { transform: translateY(-4px) rotate(-3deg); }
+}
+.wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+@keyframes sway {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(3px, -3px) rotate(0.4deg); }
+  66% { transform: translate(-2px, 2px) rotate(-0.4deg); }
+}
+.sway { animation: sway 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sway { animation: none; }
+  .wiggle { animation: none; }
+}
+
+/* Discord hover on the community card: blurple tint, wiggling capybara, chat bubbles.
+   Only on devices that can hover, so a tap on a phone never leaves it stuck. */
+.discord-tint { background: radial-gradient(ellipse at 50% 20%, rgba(88, 101, 242, 0.55), rgba(88, 101, 242, 0.18) 70%); opacity: 0; transition: opacity 0.35s ease; }
+.discord-card { transition: border-color 0.35s ease, box-shadow 0.35s ease; }
+.discord-bubbles { display: none; }
+/* Idle hints that the capybara is alive: a green "online" dot and, every few seconds, a typing bubble. Both run on touch screens too. */
+.discord-online { display: block; position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: 9999px; background: #23a55a; border: 4px solid #1d1d1d; }
+.discord-online::after { content: ''; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid #23a55a; animation: discord-online 2.4s ease-out infinite; }
+.discord-typing { position: absolute; left: calc(100% - 14px); top: 4px; display: flex; gap: 4px; padding: 9px 12px; border-radius: 16px 16px 16px 4px; background: #5865f2; opacity: 0; pointer-events: none; z-index: 2; animation: discord-typing 7s ease-in-out infinite; }
+.discord-typing i { width: 6px; height: 6px; border-radius: 9999px; background: #fff; animation: discord-dot 1s ease-in-out infinite; }
+.discord-typing i:nth-child(2) { animation-delay: 0.15s; }
+.discord-typing i:nth-child(3) { animation-delay: 0.3s; }
+.discord-card[data-discord='true'] .discord-typing { display: none; }
+@keyframes discord-online { 0% { transform: scale(0.9); opacity: 0.8; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes discord-typing { 0%, 55%, 100% { opacity: 0; transform: translateY(8px) scale(0.8); } 62%, 90% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes discord-dot { 0%, 100% { opacity: 0.4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@media (hover: hover) {
+  .discord-card[data-discord='true'] { border-color: #5865f2; box-shadow: 0 0 0 1px #5865f2, 0 24px 70px -20px rgba(88, 101, 242, 0.65); }
+  .discord-card[data-discord='true'] .discord-tint { opacity: 1; }
+  .discord-card[data-discord='true'] .discord-mascot { animation: discord-wiggle 0.7s ease-in-out infinite; box-shadow: 0 0 0 3px #5865f2, 0 10px 40px rgba(88, 101, 242, 0.6); }
+  .discord-bubbles { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .discord-bubble { position: absolute; white-space: nowrap; padding: 6px 12px; border-radius: 16px 16px 16px 4px; background: #5865f2; color: #fff; font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(10px) scale(0.8); }
+  .discord-bubble-0 { left: calc(100% - 10px); top: 6px; }
+  .discord-bubble-1 { right: calc(100% - 6px); top: 42%; border-radius: 16px 16px 4px 16px; }
+  .discord-bubble-2 { left: calc(100% - 16px); bottom: 12%; background: #4752c4; }
+  .discord-card[data-discord='true'] .discord-bubble { animation: discord-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+  .discord-card[data-discord='true'] .discord-bubble-1 { animation-delay: 0.15s; }
+  .discord-card[data-discord='true'] .discord-bubble-2 { animation-delay: 0.3s; }
+}
+.discord-mascot { transition: box-shadow 0.35s ease; }
+@keyframes discord-wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-4px); } }
+@keyframes discord-pop { to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .discord-online::after, .discord-typing, .discord-typing i { animation: none; }
+  .discord-typing { opacity: 1; transform: none; }
+  .discord-card[data-discord='true'] .discord-mascot { animation: none; }
+  .discord-card[data-discord='true'] .discord-bubble { animation-duration: 0.01s; animation-delay: 0s; }
+}
+
+/* Winner backdrop (components/ui/WinnerBackdrop.tsx): a glow that changes colour by itself, confetti and sparkles on black. */
+.win-glow { position: absolute; left: 50%; top: -10%; width: 140%; height: 80%; transform: translateX(-50%); opacity: 0; animation: win-hue 18s ease-in-out infinite; will-change: opacity; }
+.win-glow-0 { background: radial-gradient(ellipse at 50% 30%, hsl(350 90% 50% / 0.5), transparent 65%); }
+.win-glow-1 { background: radial-gradient(ellipse at 50% 30%, hsl(45 95% 55% / 0.45), transparent 65%); animation-delay: -12s; }
+.win-glow-2 { background: radial-gradient(ellipse at 50% 30%, hsl(215 90% 58% / 0.45), transparent 65%); animation-delay: -6s; }
+.win-confetti { position: absolute; top: -40px; border-radius: 2px; opacity: 0.85; animation: win-fall linear infinite; will-change: transform; }
+.win-sparkle { position: absolute; color: #ffd75e; opacity: 0; animation: win-twinkle 3.6s ease-in-out infinite; }
+@keyframes win-hue { 0%, 100% { opacity: 0; } 30%, 36% { opacity: 1; } 66% { opacity: 0; } }
+@keyframes win-fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(115vh) rotate(540deg); } }
+@keyframes win-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1) rotate(45deg); } }
+@keyframes win-fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(115vh) rotate(540deg); } }
+@keyframes win-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .win-glow, .win-confetti, .win-sparkle { animation: none; }
+  .win-glow-0 { opacity: 1; }
+  .win-confetti { display: none; }
+  .win-sparkle { opacity: 0.5; }
+}
+
+.win-crown { transform-origin: 50% 100%; animation: win-crown 3.2s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255, 210, 90, 0.6)); }
+@keyframes win-crown { 0%, 100% { transform: rotate(-12deg) translateY(0); } 50% { transform: rotate(-9deg) translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .win-crown { animation: none; } }
+
+.discord-card[data-onscreen='false'] .discord-online::after,
+.discord-card[data-onscreen='false'] .discord-typing,
+.discord-card[data-onscreen='false'] .discord-typing i { animation-play-state: paused; }
+
+/* Skeletons (components/ui/Skeleton.tsx): a slow opacity pulse, nothing that repaints. */
+.skeleton { animation: skeleton 1.6s ease-in-out infinite; }
+@keyframes skeleton { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

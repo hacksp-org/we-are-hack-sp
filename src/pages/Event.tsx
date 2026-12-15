@@ -1,379 +1,233 @@
-import { useEffect, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useEvent } from '../hooks/useEvent';
-import { configUrl } from '../config/config';
-import { DiscordIcon } from '../components/icons';
-import type { EventInfo } from '../constants/events';
+import { WinnerCard } from '../components/home/ProjectsGallery';
+import { Accordion } from '../components/ui/Accordion';
+import { Button } from '../components/ui/Button';
+import { Mascot } from '../components/ui/Mascot';
+import { Photo } from '../components/ui/Photo';
+import { Reveal } from '../components/ui/Reveal';
+import { EventPageSkeleton } from '../components/ui/Skeleton';
+import { EdgeShards } from '../components/ui/Shards';
+import { themeFor } from '../content/eventThemes';
+import { editionOf } from '../content/foton';
+import { winnersOf } from '../content/projects';
+import { coverOf, useEvent, type EventInfo } from '../lib/events';
+import { links } from '../lib/links';
+import { paths } from '../lib/paths';
+import { usePageTitle } from '../lib/usePageTitle';
+
+/** One label for every event's own website, so no two events word it differently. */
+const OFFICIAL_SITE = 'Site oficial do evento';
 
 /**
- * A página de um evento.
+ * One event, entirely from events.json. Every block is optional: an event
+ * with only name, date, place and description still gets a full page, and
+ * gains sections (FAQ, schedule, photos, map) as the file is filled in.
  *
- * O /foton era um redirect direto para a inscrição no account: quem chegava
- * pelo link da divulgação caía numa tela de login sem saber data, local ou do
- * que se tratava. Aqui o evento se apresenta primeiro, e a inscrição é o botão.
- *
- * Tudo sai do `events.json`. As seções de conteúdo (programação, para quem é,
- * perguntas) só aparecem quando o arquivo as preenche, então a página nunca
- * mostra um título com nada embaixo.
- *
- * `slug` vem por prop nas rotas curtas (`/foton`) e pela URL em
- * `/hackathons/:slug`.
+ * Served at `/hackathons/:slug`.
  */
-export function EventPage({ slug: fixedSlug }: { slug?: string }) {
-  const params = useParams();
-  const slug = fixedSlug ?? params.slug ?? '';
-  const { t, language } = useLanguage();
-  const { event, loading, failed } = useEvent(slug);
+export function EventPage() {
+  const slug = useParams().slug ?? '';
+  const { event, loading, failed, retry } = useEvent(slug);
+  usePageTitle(event ? themeFor(event.id, event.name).title || event.name : 'Evento');
 
-  useEffect(() => {
-    if (!event) return;
-    const previous = document.title;
-    document.title = `${event.name} — Hack SP`;
-    return () => {
-      document.title = previous;
-    };
-  }, [event]);
+  if (loading) return <EventPageSkeleton />;
+  if (!event) return <EventMissing failed={failed} onRetry={retry} />;
+  return <EventDetails event={event} />;
+}
 
-  if (loading) return <Notice>{t('event.loading')}</Notice>;
-  if (failed) return <Notice>{t('hackathons.failed')}</Notice>;
-  if (!event) {
-    return (
-      <Notice>
-        <h1 className="m-0 font-display text-[32px] font-bold text-ink">{t('event.notFoundTitle')}</h1>
-        <p className="m-0 mt-3">{t('event.notFoundBody')}</p>
-        <Link to="/hackathons" className="btn btn-primary mt-6">
-          {t('event.backToList')}
-        </Link>
-      </Notice>
-    );
-  }
-
-  const copy = event.translations[language] ?? event.translations.pt;
-  const details = copy.details ?? {};
+function EventDetails({ event }: { event: EventInfo }) {
+  const theme = themeFor(event.id, event.name);
+  const pt = event.translations.pt;
+  const details = pt.details ?? {};
   const upcoming = event.status === 'upcoming';
-  const canRegister = upcoming && Boolean(event.registrationUrl);
+  const photos = event.photos ?? [];
+  const inSeries = editionOf(event.id);
+  // The recap ("o que rolou") only makes sense with photos to show; until then it is just the description.
+  const hasRecap = photos.length > 0;
+  // Award-winning projects of this hackathon, in prize order (content/projects.ts).
+  const winners = winnersOf(event.id);
+
+  const facts = [
+    { label: 'Quando', value: pt.date },
+    { label: 'Onde', value: pt.location },
+    { label: 'Para quem', value: details.audience ?? 'Estudantes do Ensino Médio, de 14 a 18 anos' },
+  ];
 
   return (
     <>
-      <EventHero event={event} />
+      <section className="px-4 pt-[100px]">
+        <div className={`relative flex min-h-[560px] items-end overflow-hidden rounded-panel ${event.posterUrl ? 'max-md:min-h-[340px]' : 'max-md:min-h-[440px]'}`} style={{ background: theme.bg, color: theme.fg }}>
+          {/* On phones the poster below already shows this art whole, so the strip is not repeated. */}
+          <Photo src={coverOf(event)} tone={theme.bg} alt="" className={event.posterUrl ? 'max-md:hidden' : ''} />
+          {/* Bottom-up: the cover can be artwork with its own text (Fóton's banner), so the title area stays solid. */}
+          <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(0deg, ${theme.bg} 0%, ${theme.bg}f2 30%, ${theme.bg}99 58%, ${theme.bg}26 100%)` }} />
+          <EdgeShards className="h-[clamp(60px,10vw,130px)]" />
+          <div className="shell relative pb-[clamp(80px,10vw,130px)] pt-[100px]">
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-block rounded-full border-[1.5px] border-current px-3 py-1.5 font-mono text-[13px]">
+                {upcoming ? 'inscrições abertas' : 'evento encerrado'}
+              </span>
+              {inSeries && (
+                <Link to={paths.foton} className="inline-block rounded-full border-[1.5px] border-current px-3 py-1.5 font-mono text-[13px] max-md:py-2.5">
+                  {inSeries.number === 1 ? '1º hackathon do Fóton' : `Fóton · edição ${inSeries.number}`} →
+                </Link>
+              )}
+            </div>
+            <h1 className="mt-[18px] text-[clamp(48px,7vw,96px)] max-md:text-[36px] font-bold leading-[0.95] tracking-[-0.035em]" style={{ textShadow: theme.titleShadow }}>
+              {event.name.split('|')[0].trim()}
+            </h1>
+            {theme.partner && <p className="mt-3.5 text-[22px] max-md:text-lg font-bold">{theme.partner}</p>}
+          </div>
+        </div>
+      </section>
 
-      <div className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-shell px-7 py-[72px]">
-          <Facts event={event} />
+      {event.posterUrl && (
+        <section className="shell pt-7">
+          <img
+            src={event.posterUrl}
+            alt={`Arte de abertura: ${event.name.split('|')[0].trim()}`}
+            loading="lazy"
+            decoding="async"
+            className="block aspect-video w-full rounded-[22px] border border-line object-cover md:rounded-panel"
+          />
+        </section>
+      )}
 
-          <div className="mt-16 flex flex-col gap-16">
-            {details.about && details.about.length > 0 && (
-              <Section title={t('event.aboutTitle')}>
-                <div className="flex max-w-[68ch] flex-col gap-4">
-                  {details.about.map((paragraph) => (
-                    <p key={paragraph} className="m-0 text-[17px] leading-[1.75] text-ink-soft">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </Section>
+      <section className="shell pt-7">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5 max-md:gap-0 max-md:overflow-hidden max-md:rounded-[22px] max-md:border max-md:border-line max-md:bg-card">
+          {facts.map((fact) => (
+            <div key={fact.label} className="rounded-[22px] border border-line bg-card p-[22px] max-md:rounded-none max-md:border-0 max-md:border-b max-md:border-line max-md:bg-transparent max-md:py-4 last:max-md:border-b-0">
+              <p className="font-mono text-xs text-faint">{fact.label}</p>
+              <p className="mt-1.5 font-bold leading-snug">{fact.value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-line bg-deep p-6">
+          <p className="font-bold">{upcoming ? 'As inscrições são pela sua conta do Hack SP.' : 'Esse evento já aconteceu. Fica de olho no próximo!'}</p>
+          <div className="flex flex-wrap gap-2.5">
+            {upcoming && <Button href={event.registrationUrl ?? links.account}>Quero me inscrever</Button>}
+            {!upcoming && <Button to={paths.join}>Quero ir no próximo</Button>}
+            {event.websiteUrl && (
+              <Button href={event.websiteUrl} variant="outline">
+                {OFFICIAL_SITE}
+              </Button>
             )}
-
-            {details.schedule && details.schedule.length > 0 && (
-              <Section title={t('event.scheduleTitle')}>
-                <ol className="m-0 list-none border-l-2 border-primary p-0">
-                  {details.schedule.map((item) => (
-                    <li key={`${item.time}-${item.title}`} className="relative py-3 pl-7">
-                      <span className="absolute -left-[7px] top-[22px] block h-3 w-3 rounded-full bg-primary" />
-                      <p className="m-0 text-[14px] font-bold uppercase tracking-[0.12em] text-primary">
-                        {item.time}
-                      </p>
-                      <p className="m-0 mt-1 font-display text-[19px] font-bold">{item.title}</p>
-                      {item.description && (
-                        <p className="m-0 mt-1 max-w-[60ch] text-[15px] leading-[1.7] text-ink-soft">
-                          {item.description}
-                        </p>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </Section>
-            )}
-
-            {canRegister && (
-              <Section title={t('event.howTitle')}>
-                <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
-                  {(['1', '2', '3'] as const).map((step) => (
-                    <li key={step} className="border border-line bg-surface-alt px-6 py-6">
-                      <span className="font-display text-[32px] font-extrabold text-primary">{step}</span>
-                      <p className="m-0 mt-2 font-display text-[18px] font-bold">
-                        {t(`event.how${step}Title`)}
-                      </p>
-                      <p className="m-0 mt-2 text-[15px] leading-[1.7] text-ink-soft">
-                        {t(`event.how${step}Body`)}
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              </Section>
-            )}
-
-            {(copy.locationDescription || event.googleMapsUrl || event.locationPhotos?.length) && (
-              <Section title={t('event.location.title')}>
-                <p className="m-0 font-display text-[20px] font-bold">{copy.location}</p>
-                {copy.locationDescription && (
-                  <p className="m-0 mt-2 max-w-[68ch] text-[16px] leading-[1.75] text-ink-soft">
-                    {copy.locationDescription}
-                  </p>
-                )}
-                {event.googleMapsUrl && (
-                  <a
-                    href={event.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline mt-5"
-                  >
-                    {t('hackathons.map')}
-                  </a>
-                )}
-                {event.locationPhotos && event.locationPhotos.length > 0 && (
-                  <Gallery photos={event.locationPhotos} name={event.name} />
-                )}
-              </Section>
-            )}
-
-            {event.stats && (
-              <Section title={t('event.numbersTitle')}>
-                <dl className="m-0 flex flex-wrap gap-x-14 gap-y-6">
-                  <Stat value={event.stats.participants} label={t('hackathons.statParticipants')} />
-                  <Stat value={event.stats.projects} label={t('hackathons.statProjects')} />
-                  <Stat value={event.stats.duration} label={t('hackathons.statDuration')} />
-                </dl>
-              </Section>
-            )}
-
-            {event.photos.length > 0 && (
-              <Section title={`${t('hackathons.photosOf')} ${event.name}`}>
-                <Gallery photos={event.photos} name={event.name} />
-              </Section>
-            )}
-
-            {details.faq && details.faq.length > 0 && (
-              <Section title={t('event.faqTitle')}>
-                <div className="flex flex-col border-t border-line">
-                  {details.faq.map((item) => (
-                    <details key={item.question} className="group border-b border-line py-5">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[18px] font-bold">
-                        {item.question}
-                        <span className="text-primary transition-transform group-open:rotate-45">+</span>
-                      </summary>
-                      <p className="m-0 mt-3 max-w-[68ch] text-[16px] leading-[1.75] text-ink-soft">
-                        {item.answer}
-                      </p>
-                    </details>
-                  ))}
-                </div>
-              </Section>
+            {event.videoUrl && (
+              <Button href={event.videoUrl} variant="outline">
+                ▶ Ver o vídeo
+              </Button>
             )}
           </div>
         </div>
-      </div>
+      </section>
 
-      <ClosingBand canRegister={canRegister} registrationUrl={event.registrationUrl} />
+      <section className="shell flex flex-wrap gap-10 pt-20">
+        <Reveal className="min-w-0 flex-[1_1_420px]">
+          <p className="label mb-2.5">// sobre</p>
+          <h2 className="h-section mb-5">{hasRecap ? 'O que rolou' : 'Sobre o evento'}</h2>
+          {(details.about ?? [pt.description]).map((paragraph) => (
+            <p key={paragraph.slice(0, 40)} className="mb-3 whitespace-pre-line text-lg leading-[1.6] text-muted max-md:text-base">
+              {paragraph.trim()}
+            </p>
+          ))}
+        </Reveal>
+        {pt.locationDescription && (
+          <Reveal className="flex-[1_1_320px]">
+            <div className="rounded-card p-7" style={{ background: '#F1E7D8', color: '#19181D' }}>
+              <p className="font-mono text-xs">// o lugar</p>
+              <h3 className="mt-2 text-2xl max-md:text-xl font-bold">{pt.location.split(',')[0]}</h3>
+              <p className="mt-3 leading-[1.6]">{pt.locationDescription}</p>
+              <p className="mt-3 font-mono text-sm">{pt.location}</p>
+              {event.googleMapsUrl && (
+                <a href={event.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[46px] items-center rounded-full bg-[#19181D] px-5 font-bold text-[#F1E7D8]">
+                  Abrir no mapa →
+                </a>
+              )}
+            </div>
+          </Reveal>
+        )}
+      </section>
+
+      {details.schedule?.length ? (
+        <section className="shell pt-20">
+          <p className="label mb-2.5">// programação</p>
+          <h2 className="h-section mb-6">Como foi o dia</h2>
+          <ol className="flex flex-col gap-2.5">
+            {details.schedule.map((item) => (
+              <li key={`${item.time}-${item.title}`} className="flex gap-5 rounded-[18px] border border-line bg-card p-5">
+                <span className="w-16 shrink-0 font-mono font-bold text-red">{item.time}</span>
+                <span>
+                  <b>{item.title}</b>
+                  {item.description && <span className="mt-1 block text-muted">{item.description}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      {winners.length > 0 && (
+        <section id="projetos" className="shell scroll-mt-24 pt-20">
+          <p className="label mb-2.5">// premiados</p>
+          <h2 className="h-section mb-6">Projetos que ganharam</h2>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-[18px] max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:px-[11vw] max-md:py-1 max-md:[scrollbar-width:none]">
+            {winners.map((project) => (
+              <div key={project.slug} className="max-md:w-[78vw] max-md:shrink-0 max-md:snap-center">
+                <WinnerCard project={project} prize={project.prize} tone={theme.bg} eventTitle={theme.title} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {photos.length > 0 && (
+        <section className="shell pt-20">
+          <p className="label mb-2.5">// fotos</p>
+          <h2 className="h-section mb-6">Do jeito que foi</h2>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
+            {photos.slice(0, 8).map((src, i) => (
+              <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+                <Photo src={src} alt={`Foto ${i + 1} do evento`} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {details.faq?.length ? (
+        <section className="shell flex flex-wrap gap-10 pb-24 pt-20">
+          <div className="flex-[1_1_280px]">
+            <p className="label mb-2.5">// dúvidas</p>
+            <h2 className="h-section">Perguntas sobre o evento</h2>
+            <Mascot kind="hoodie" className="mt-6 w-[170px]" />
+          </div>
+          <div className="min-w-0 flex-[2_1_480px]">
+            <Accordion items={details.faq} />
+          </div>
+        </section>
+      ) : (
+        <div className="pb-24" />
+      )}
     </>
   );
 }
 
-function EventHero({ event }: { event: EventInfo }) {
-  const { t, language } = useLanguage();
-  const copy = event.translations[language] ?? event.translations.pt;
-  const cover = event.bannerUrl ?? event.photos[0];
-  const upcoming = event.status === 'upcoming';
-
+function EventMissing({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
   return (
-    <section className="bg-dark">
-      {cover && (
-        // Mesma regra do destaque da home: proporção, nunca altura fixa. No
-        // desktop o banner (2410x612) aparece inteiro; no celular a caixa
-        // engorda para 5:2 e o `object-cover` mostra o miolo da arte.
-        <div className="mx-auto max-w-shell px-7 pt-10">
-          <div className="aspect-[5/2] overflow-hidden border border-white/[0.12] bg-dark-alt md:aspect-[2410/612]">
-            <img src={cover} alt={event.name} className="block h-full w-full object-cover" />
-          </div>
-        </div>
-      )}
-
-      <div className="mx-auto flex max-w-shell flex-col items-start gap-4 px-7 pb-16 pt-10">
-        <Link
-          to="/hackathons"
-          className="text-[14px] font-semibold text-[#c9c9cf] hover:text-white"
-        >
-          ← {t('nav.hackathons')}
-        </Link>
-
-        <p className="eyebrow m-0 text-[#ff5c5c]">
-          {upcoming ? t('home.nextEventEyebrow') : t('event.pastEyebrow')}
-        </p>
-
-        <h1 className="m-0 font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.01em] text-white md:text-[52px]">
-          {event.name}
-        </h1>
-
-        <p className="m-0 max-w-[62ch] text-[18px] leading-[1.7] text-[#dcdcdc]">{copy.description}</p>
-
-        {!upcoming && (
-          <p className="m-0 max-w-[62ch] border-l-2 border-[#ff5c5c] pl-4 text-[16px] leading-[1.7] text-white">
-            {t('event.endedBody')}
-            {event.websiteUrl && <> {t('event.endedSiteBody')}</>}
-          </p>
+    <section className="shell flex flex-col items-center pb-24 pt-[160px] max-md:pt-[120px] text-center">
+      <Mascot kind="hoodie" className="w-[200px]" />
+      <h1 className="h-display mt-6 text-[clamp(36px,5vw,56px)]">{failed ? 'Não deu pra carregar o evento.' : 'Esse evento não existe.'}</h1>
+      <p className="mt-4 text-lg text-muted">{failed ? 'Pode ser a conexão. Tenta de novo daqui a pouco.' : 'Talvez o link esteja errado. Os eventos estão todos aqui:'}</p>
+      <div className="mt-7 flex flex-wrap justify-center gap-3">
+        {failed && (
+          <button type="button" onClick={onRetry} className="min-h-12 rounded-full bg-red px-7 font-bold transition-transform hover:-translate-y-0.5">
+            Tentar de novo
+          </button>
         )}
-
-        <div className="mt-3 flex flex-wrap gap-3">
-          {upcoming && event.registrationUrl && (
-            <a href={event.registrationUrl} className="btn btn-primary px-7 py-3.5">
-              {t('event.registerCta')}
-            </a>
-          )}
-          {event.websiteUrl &&
-            (upcoming ? (
-              <ExternalButton href={event.websiteUrl}>{t('hackathons.site')}</ExternalButton>
-            ) : (
-              // Encerrado, o site oficial vira o caminho principal: é onde estão
-              // projetos e resultados.
-              <a
-                href={event.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary px-7 py-3.5"
-              >
-                {t('hackathons.site')}
-              </a>
-            ))}
-          {event.videoUrl && (
-            <ExternalButton href={event.videoUrl}>{t('hackathons.video')}</ExternalButton>
-          )}
-        </div>
+        <Button to={paths.hackathons} variant={failed ? 'outline' : 'red'}>
+          Ver os hackathons
+        </Button>
       </div>
     </section>
-  );
-}
-
-/**
- * Data, local, público e custo, lado a lado — as quatro coisas que alguém
- * procura antes de decidir. "Gratuito" é fixo porque todo evento do Hack SP é;
- * o público cai no padrão da organização quando o evento não diz outro.
- */
-function Facts({ event }: { event: EventInfo }) {
-  const { t, language } = useLanguage();
-  const copy = event.translations[language] ?? event.translations.pt;
-
-  const facts = [
-    { label: t('event.factDate'), value: copy.date },
-    { label: t('event.factLocation'), value: copy.location },
-    { label: t('event.factAudience'), value: copy.details?.audience ?? t('event.audienceDefault') },
-    { label: t('event.factCost'), value: t('event.costFree') },
-  ];
-
-  return (
-    <dl className="m-0 grid grid-cols-1 border border-line sm:grid-cols-2 lg:grid-cols-4">
-      {facts.map((fact) => (
-        <div
-          key={fact.label}
-          className="border-b border-line px-6 py-6 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0"
-        >
-          <dt className="text-[12px] font-bold uppercase tracking-[0.14em] text-ink-faint">{fact.label}</dt>
-          <dd className="m-0 mt-2 font-display text-[19px] font-bold leading-snug">{fact.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function ClosingBand({ canRegister, registrationUrl }: { canRegister: boolean; registrationUrl?: string }) {
-  const { t } = useLanguage();
-
-  return (
-    <section className="border-t border-white/[0.12] bg-dark-alt">
-      <div className="mx-auto flex max-w-shell flex-col items-start gap-5 px-7 py-16 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h2 className="m-0 font-display text-[26px] font-bold text-white md:text-[32px]">
-            {canRegister ? t('event.closingTitle') : t('event.questionsTitle')}
-          </h2>
-          <p className="m-0 mt-2 max-w-[56ch] text-[16px] leading-[1.7] text-[#c9c9cf]">
-            {t('event.questionsBody')}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          {canRegister && registrationUrl && (
-            <a href={registrationUrl} className="btn btn-primary px-7 py-3.5">
-              {t('event.registerCta')}
-            </a>
-          )}
-          <a
-            href={configUrl.discordUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-discord px-6 py-3.5"
-          >
-            <DiscordIcon size={22} />
-            {t('home.joinDiscord')}
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section>
-      <h2 className="m-0 mb-7 border-b border-line pb-4 font-display text-[28px] font-bold">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-function Gallery({ photos, name }: { photos: string[]; name: string }) {
-  return (
-    <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2">
-      {photos.map((photo, index) => (
-        <img
-          key={photo}
-          src={photo}
-          alt={`${name} ${index + 1}`}
-          loading="lazy"
-          className="block h-[140px] w-full bg-[#eaeaea] object-cover"
-        />
-      ))}
-    </div>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div>
-      <dt className="sr-only">{label}</dt>
-      <dd className="m-0">
-        <span className="font-display text-[36px] font-bold text-primary">{value}</span>{' '}
-        <span className="text-[15px] text-ink-muted">{label}</span>
-      </dd>
-    </div>
-  );
-}
-
-function ExternalButton({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="btn border-white/[0.28] px-7 py-3.5 text-white hover:border-white"
-    >
-      {children}
-    </a>
-  );
-}
-
-function Notice({ children }: { children: ReactNode }) {
-  return (
-    <div className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-shell px-7 py-[96px] text-base text-ink-soft">{children}</div>
-    </div>
   );
 }
