@@ -51,8 +51,9 @@ function EventDetails({ event }: { event: EventInfo }) {
   return (
     <>
       <section className="px-4 pt-[100px]">
-        <div className="relative flex min-h-[560px] items-end max-md:min-h-[440px] overflow-hidden rounded-panel" style={{ background: theme.bg, color: theme.fg }}>
-          <Photo src={coverOf(event)} tone={theme.bg} alt="" />
+        <div className={`relative flex min-h-[560px] items-end overflow-hidden rounded-panel ${event.posterUrl ? 'max-md:min-h-[340px]' : 'max-md:min-h-[440px]'}`} style={{ background: theme.bg, color: theme.fg }}>
+          {/* On phones the poster below already shows this art whole, so the strip is not repeated. */}
+          <Photo src={coverOf(event)} tone={theme.bg} alt="" className={event.posterUrl ? 'max-md:hidden' : ''} />
           {/* Bottom-up: the cover can be artwork with its own text (Fóton's banner), so the title area stays solid. */}
           <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(0deg, ${theme.bg} 0%, ${theme.bg}f2 30%, ${theme.bg}99 58%, ${theme.bg}26 100%)` }} />
           <EdgeShards className="h-[clamp(60px,10vw,130px)]" />

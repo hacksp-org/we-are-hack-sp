@@ -4,6 +4,8 @@
  * a photo that is not there. Photos are set in `src/content/images.ts` or
  * events.json.
  */
+import { useState } from 'react';
+
 interface Props {
   src?: string;
   alt?: string;
@@ -13,8 +15,24 @@ interface Props {
 }
 
 export function Photo({ src, alt = '', tone = '#1d1d1d', className = '' }: Props) {
+  // A wide strip (like Fóton's 4:1 banner) cropped to fill a tall phone card shows a blown-up fragment,
+  // so on phones it keeps its proportions at the top. Photos and other shapes keep filling the box.
+  const [wide, setWide] = useState(false);
   if (!src) return null;
-  return <img src={src} alt={alt} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-cover ${className}`} style={{ background: tone }} />;
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      ref={(img) => {
+        if (img?.complete && img.naturalHeight) setWide(img.naturalWidth / img.naturalHeight > 2.5);
+      }}
+      onLoad={(e) => setWide(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight > 2.5)}
+      className={`absolute inset-0 h-full w-full object-cover ${wide ? 'max-md:object-contain max-md:object-top' : ''} ${className}`}
+      style={{ background: tone }}
+    />
+  );
 }
 
 /**
