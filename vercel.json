@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/discord",
+      "destination": "https://discord.gg/kN4aTeVezX",
+      "permanent": false
+    },
+    {
+      "source": "/instagram",
+      "destination": "https://www.instagram.com/hacksp_org/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }
   ]
